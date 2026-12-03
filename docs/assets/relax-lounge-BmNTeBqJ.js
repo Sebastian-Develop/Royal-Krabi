@@ -1,1 +1,0 @@
-var e=`/Royal-Krabi/assets/relax-lounge-D4siaASO.jpg`;export{e as t};
