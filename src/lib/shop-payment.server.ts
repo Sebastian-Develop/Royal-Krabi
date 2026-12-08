@@ -114,18 +114,8 @@ export async function finalizePaidOrder(admin: Admin, orderId: string): Promise<
     .update({ status: "paid", paid_at: now })
     .eq("id", orderId)
     .neq("status", "paid")
-    .select("id, discount_code");
+    .select("id");
   if (!updated?.length) return false; // bereits bezahlt – keine doppelte Bestätigung
-
-  // Verbindliche Rabattprüfung: maßgeblich ist der Verifizierungszeitpunkt des
-  // vollständigen Zahlungseingangs (jetzt), nicht der Bestellzeitpunkt.
-  // Außerhalb der Aktionsfrist gilt der normale Preis.
-  const discountCode = updated[0]?.discount_code ?? "";
-  if (discountCode && discountCode !== "TESTCODE20") {
-    const { verifyDiscountAtPayment } = await import("./discount");
-    const check = verifyDiscountAtPayment(discountCode, new Date(now));
-    await admin.from("shop_orders").update({ discount_valid: check.applies, discount_checked_at: check.checkedAt }).eq("id", orderId);
-  }
 
   await sendPaidOrderEmails(admin, orderId);
   return true;

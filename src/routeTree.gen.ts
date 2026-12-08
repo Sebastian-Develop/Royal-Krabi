@@ -18,7 +18,6 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as FaqRouteImport } from './routes/faq'
-import { Route as FlyerRouteImport } from './routes/flyer'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as GutscheineRouteImport } from './routes/gutscheine'
 import { Route as GutscheineAbosRouteImport } from './routes/gutscheine-abos'
@@ -37,7 +36,6 @@ import { Route as WarenkorbRouteImport } from './routes/warenkorb'
 import { Route as WiderrufRouteImport } from './routes/widerruf'
 import { Route as VerwaltungWiderrufeRouteImport } from './routes/verwaltung.widerrufe'
 import { Route as ApiPublicBewerbungRouteImport } from './routes/api/public/bewerbung'
-import { Route as ApiPublicFlyerImageRouteImport } from './routes/api/public/flyer-image'
 import { Route as ApiPublicSumupWebhookRouteImport } from './routes/api/public/sumup-webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -85,11 +83,6 @@ const DatenschutzRoute = DatenschutzRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FlyerRoute = FlyerRouteImport.update({
-  id: '/flyer',
-  path: '/flyer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalerieRoute = GalerieRouteImport.update({
@@ -182,11 +175,6 @@ const ApiPublicBewerbungRoute = ApiPublicBewerbungRouteImport.update({
   path: '/api/public/bewerbung',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicFlyerImageRoute = ApiPublicFlyerImageRouteImport.update({
-  id: '/api/public/flyer-image',
-  path: '/api/public/flyer-image',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicSumupWebhookRoute = ApiPublicSumupWebhookRouteImport.update({
   id: '/api/public/sumup-webhook',
   path: '/api/public/sumup-webhook',
@@ -213,7 +201,6 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
-  '/flyer': typeof FlyerRoute
   '/galerie': typeof GalerieRoute
   '/gutscheine': typeof GutscheineRoute
   '/gutscheine-abos': typeof GutscheineAbosRoute
@@ -232,7 +219,6 @@ export interface FileRoutesByFullPath {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
-  '/api/public/flyer-image': typeof ApiPublicFlyerImageRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -247,7 +233,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
-  '/flyer': typeof FlyerRoute
   '/galerie': typeof GalerieRoute
   '/gutscheine': typeof GutscheineRoute
   '/gutscheine-abos': typeof GutscheineAbosRoute
@@ -266,7 +251,6 @@ export interface FileRoutesByTo {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
-  '/api/public/flyer-image': typeof ApiPublicFlyerImageRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -282,7 +266,6 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/datenschutz': typeof DatenschutzRoute
   '/faq': typeof FaqRoute
-  '/flyer': typeof FlyerRoute
   '/galerie': typeof GalerieRoute
   '/gutscheine': typeof GutscheineRoute
   '/gutscheine-abos': typeof GutscheineAbosRoute
@@ -301,7 +284,6 @@ export interface FileRoutesById {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
-  '/api/public/flyer-image': typeof ApiPublicFlyerImageRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -318,7 +300,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/datenschutz'
     | '/faq'
-    | '/flyer'
     | '/galerie'
     | '/gutscheine'
     | '/gutscheine-abos'
@@ -337,7 +318,6 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
-    | '/api/public/flyer-image'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -352,7 +332,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/datenschutz'
     | '/faq'
-    | '/flyer'
     | '/galerie'
     | '/gutscheine'
     | '/gutscheine-abos'
@@ -371,7 +350,6 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
-    | '/api/public/flyer-image'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -386,7 +364,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/datenschutz'
     | '/faq'
-    | '/flyer'
     | '/galerie'
     | '/gutscheine'
     | '/gutscheine-abos'
@@ -405,7 +382,6 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
-    | '/api/public/flyer-image'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -421,7 +397,6 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   DatenschutzRoute: typeof DatenschutzRoute
   FaqRoute: typeof FaqRoute
-  FlyerRoute: typeof FlyerRoute
   GalerieRoute: typeof GalerieRoute
   GutscheineRoute: typeof GutscheineRoute
   GutscheineAbosRoute: typeof GutscheineAbosRoute
@@ -440,7 +415,6 @@ export interface RootRouteChildren {
   WiderrufRoute: typeof WiderrufRoute
   VerwaltungWiderrufeRoute: typeof VerwaltungWiderrufeRoute
   ApiPublicBewerbungRoute: typeof ApiPublicBewerbungRoute
-  ApiPublicFlyerImageRoute: typeof ApiPublicFlyerImageRoute
   ApiPublicSumupWebhookRoute: typeof ApiPublicSumupWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -509,13 +483,6 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/flyer': {
-      id: '/flyer'
-      path: '/flyer'
-      fullPath: '/flyer'
-      preLoaderRoute: typeof FlyerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/galerie': {
@@ -644,13 +611,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBewerbungRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/flyer-image': {
-      id: '/api/public/flyer-image'
-      path: '/api/public/flyer-image'
-      fullPath: '/api/public/flyer-image'
-      preLoaderRoute: typeof ApiPublicFlyerImageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/sumup-webhook': {
       id: '/api/public/sumup-webhook'
       path: '/api/public/sumup-webhook'
@@ -685,7 +645,6 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   DatenschutzRoute: DatenschutzRoute,
   FaqRoute: FaqRoute,
-  FlyerRoute: FlyerRoute,
   GalerieRoute: GalerieRoute,
   GutscheineRoute: GutscheineRoute,
   GutscheineAbosRoute: GutscheineAbosRoute,
@@ -704,7 +663,6 @@ const rootRouteChildren: RootRouteChildren = {
   WiderrufRoute: WiderrufRoute,
   VerwaltungWiderrufeRoute: VerwaltungWiderrufeRoute,
   ApiPublicBewerbungRoute: ApiPublicBewerbungRoute,
-  ApiPublicFlyerImageRoute: ApiPublicFlyerImageRoute,
   ApiPublicSumupWebhookRoute: ApiPublicSumupWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

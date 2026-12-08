@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   redirect,
@@ -19,6 +20,7 @@ import { LaunchFooter, LaunchHeader } from "../components/coming-soon";
 import { getPreviewTestMode } from "../lib/preview-test-mode";
 import { getPublicLaunchMode } from "../lib/launch-mode";
 import { isLaunchPage, isOperatorPage, launch, previewPaymentWarning } from "../lib/launch";
+import { ChristmasAtmosphere, ChristmasTopBanner } from "../components/christmas-promotion";
 
 function NotFoundComponent() {
   return (
@@ -150,9 +152,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient, launchShell, previewTestMode } = Route.useRouteContext();
+  const pathname = useRouterState({ select: state => state.location.pathname });
+  const showChristmas = !launchShell && !isOperatorPage(pathname);
 
   return (
     <QueryClientProvider client={queryClient}>
+      {showChristmas && <><ChristmasTopBanner/><ChristmasAtmosphere/></>}
       {launchShell ? <LaunchHeader/> : <SiteHeader />}
       {previewTestMode && <aside className="border-b border-primary bg-background px-4 py-3 text-center text-sm font-semibold text-primary" role="note">{previewPaymentWarning}</aside>}
       <Outlet />

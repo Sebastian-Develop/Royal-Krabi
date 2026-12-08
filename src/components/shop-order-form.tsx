@@ -6,13 +6,13 @@ import { contact, mailHref } from "@/lib/contact";
 import { cartLines, type CartItem } from "@/lib/cart";
 import { shippingNotice, shippingNoticeShort, validityNotice } from "@/lib/shop";
 import { checkoutRequestSchema, orderTotalCents, type OrderLine } from "@/lib/shop-checkout";
-import { checkoutDiscount, isDiscountExpiredAt, isTestCode, normalizeDiscountCode, openingDiscount } from "@/lib/discount";
+import { checkoutDiscount, normalizeDiscountCode } from "@/lib/discount";
 import { createShopCheckout } from "@/lib/shop-checkout.functions";
 import { Loader2 } from "lucide-react";
 import { ShopProductImage } from "./shop-product-image";
 import { isValueVoucher, valueVoucherLabel } from "@/lib/value-voucher";
 import { formatCents as eur, formatEuro } from "@/lib/money";
-import { contractAcceptanceNotice, openingPaymentNotice, openingEligibilityNotice, massageVoucherPartialNotice, massageVoucherChangeNotice, priceIncreaseNotice } from "@/lib/purchase-rules";
+import { contractAcceptanceNotice, massageVoucherPartialNotice, massageVoucherChangeNotice, priceIncreaseNotice } from "@/lib/purchase-rules";
 import { getPreviewTestMode } from "@/lib/preview-test-mode";
 import { PriceVatNotice } from "@/components/site";
 
@@ -29,6 +29,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
   const lines = cartLines(cart);
   const createCheckout = useServerFn(createShopCheckout);
   const onlyTests = lines.length > 0 && lines.every(l => l.product.kind === "test");
+  const previewTestMode = getPreviewTestMode();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(timer); }, []);
 
@@ -37,8 +38,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
     const orderLines: OrderLine[] = lines.map(l => ({ productId: l.product.id, name: l.product.name, kind: l.product.kind, quantity: l.quantity, unitPriceCents: l.unitPriceCents, subtotalCents: l.subtotalCents }));
     const subtotalCents = orderTotalCents(orderLines);
     if (!discountCode.trim()) return { subtotalCents, discountCents: 0, totalCents: subtotalCents, message: "" };
-    if (!isTestCode(discountCode) && isDiscountExpiredAt(now)) return { subtotalCents, discountCents: 0, totalCents: subtotalCents, message: "Der Aktionszeitraum ist beendet – es gilt der normale Preis." };
-    const result = checkoutDiscount(orderLines, discountCode, now, getPreviewTestMode() ? "id-preview--test.lovable.app" : "localhost");
+    const result = checkoutDiscount(orderLines, discountCode, now, previewTestMode ? "id-preview--test.lovable.app" : "localhost");
     return result.ok
       ? { subtotalCents, discountCents: result.discountCents, totalCents: subtotalCents - result.discountCents, message: "" }
       : { subtotalCents, discountCents: 0, totalCents: subtotalCents, message: result.error };
@@ -53,7 +53,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
       ...Object.fromEntries(form),
       items: lines.map(l => ({ productId: l.product.id, quantity: l.quantity, ...(l.amountCents === undefined ? {} : { amountCents: l.amountCents }) })),
       delivery: onlyTests ? "none" : delivery,
-      discountCode: !isTestCode(discountCode) && isDiscountExpiredAt(new Date()) ? "" : discountCode,
+      discountCode: previewTestMode && onlyTests ? discountCode : "",
       submissionKey,
       acceptTerms: form.get("acceptTerms") === "on",
       acknowledgePrivacy: form.get("acknowledgePrivacy") === "on",
@@ -79,8 +79,8 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
     {!onlyTests && delivery === "post" ? <><div className="form-grid"><label className="field"><span>Straße und Hausnummer *</span><input name="street" autoComplete="address-line1" required maxLength={150}/></label><label className="field"><span>Postleitzahl *</span><input name="postalCode" autoComplete="postal-code" inputMode="numeric" pattern="[0-9]{5}" required maxLength={5}/></label><label className="field"><span>Ort *</span><input name="city" autoComplete="address-level2" required maxLength={100}/></label></div><p className="shop-delivery-note">{shippingNotice}</p></> : <><input type="hidden" name="street" value=""/><input type="hidden" name="postalCode" value=""/><input type="hidden" name="city" value=""/><p className="shop-delivery-note">{onlyTests ? "Kein einlösbarer Gutschein, kein Massageguthaben und keine Royalpass-Sitzungen." : "Wir melden uns nach Prüfung des Zahlungseingangs, um einen Abholtermin abzustimmen."}</p></>}
     <div className="form-grid"><label className="field"><span>Empfängername (optional)</span><input name="recipient" maxLength={100}/></label><label className="field"><span>Geschenktext (optional)</span><textarea name="giftText" rows={3} maxLength={500}/></label></div>
     <label className="field"><span>Anmerkungen (optional)</span><textarea name="notes" rows={3} maxLength={1000}/></label>
-    <label className="field"><span>Rabattcode (optional)</span><input name="discountCode" value={discountCode} onChange={e => setDiscountCode(e.target.value)} maxLength={40} autoComplete="off" placeholder={openingDiscount.code}/></label>
-    <p>{openingEligibilityNotice}</p><p>{openingPaymentNotice}</p><p>Der Website-Verkauf bleibt gesperrt.</p>
+    {previewTestMode && onlyTests && <label className="field"><span>Test-Rabattcode (optional)</span><input name="discountCode" value={discountCode} onChange={e => setDiscountCode(e.target.value)} maxLength={40} autoComplete="off" placeholder="TESTCODE20"/></label>}
+    <p>Der Website-Verkauf bleibt gesperrt.</p>
     {preview.message && <p className="form-error" role="alert">{preview.message}</p>}
     <div className="shop-order-summary" aria-label="Bestellübersicht"><strong>Bestellübersicht</strong>
       {lines.length ? <table className="order-table"><thead><tr><th>Produkt</th><th>Menge</th><th>Einzelpreis</th><th>Zwischensumme</th></tr></thead><tbody>{lines.map(l => <tr key={l.key}><td><div className="checkout-product"><ShopProductImage product={l.product} thumbnail/><div>{isValueVoucher(l.product) ? valueVoucherLabel : l.product.name}{isValueVoucher(l.product) && <span>Gutscheinwert: {formatEuro(l.unitPrice)}</span>}</div></div></td><td data-label="Menge">{l.quantity}</td><td data-label="Einzelpreis">{formatEuro(l.unitPrice)}</td><td data-label="Zwischensumme">{formatEuro(l.subtotal)}</td></tr>)}</tbody><tfoot>

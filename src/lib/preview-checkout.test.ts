@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { checkoutDiscount, discountForLines, testDiscount } from "./discount";
+import { checkoutDiscount, testDiscount } from "./discount";
 import { buildOrderLines, centsToAmount, checkoutRequestSchema, validityMonthsFor } from "./shop-checkout";
 import { previewTestProduct, shopProducts } from "./shop";
 import { canCreatePayment, isPaymentPreview, shouldRedirectDuringLaunch } from "./launch";
@@ -34,14 +34,14 @@ describe("approved preview test rules", () => {
     expect(canCreatePayment("localhost")).toBe(false);
     expect(canCreatePayment("royalkrabi-thaimassage.de")).toBe(true);
   });
-  test("mixed cart discounts only test item; normal code excludes test item", () => {
+  test("mixed cart discounts only test item; unknown codes are rejected", () => {
     const product = shopProducts.find(p => p.kind === "voucher" && p.duration === 60 && p.price !== null);
     if (!product) throw new Error("Regular product missing");
     const mixed = buildOrderLines([{ productId: product.id, quantity: 1 }, { productId: previewTestProduct.id, quantity: 1 }]);
     if (!("lines" in mixed)) throw new Error("Mixed cart missing");
     expect(checkoutDiscount(mixed.lines, testDiscount.code, new Date("2026-11-06T12:00:00Z"), host)).toEqual({ ok: true, discountCents: 20, eligibleCents: 100 });
-    expect(discountForLines(lines, "ROYALKRABI20", new Date("2026-11-07T12:00:00Z")).ok).toBe(false);
-    expect(checkoutDiscount(lines, "TESTCODE20 ROYALKRABI20", new Date("2026-11-06T12:00:00Z"), host).ok).toBe(false);
+    expect(checkoutDiscount(lines, "UNGUELTIG", new Date("2026-11-07T12:00:00Z"), host).ok).toBe(false);
+    expect(checkoutDiscount(lines, "TESTCODE20 UNGUELTIG", new Date("2026-11-06T12:00:00Z"), host).ok).toBe(false);
   });
   test("public release serves shop and checkout without redirects", () => {
     expect(shouldRedirectDuringLaunch(new URL("https://royalkrabi-thaimassage.de/api/public/sumup-webhook"))).toBe(false);

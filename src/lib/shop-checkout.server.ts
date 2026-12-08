@@ -43,7 +43,6 @@ export async function sumupCreateCheckout(
       hosted_checkout: { enabled: true },
       redirect_url: opts.redirectUrl,
       return_url: opts.webhookUrl,
-      // Rabattierte Zahlungsseiten verfallen spätestens mit Aktionsende.
       ...(opts.validUntil ? { valid_until: opts.validUntil } : {}),
     }),
   });

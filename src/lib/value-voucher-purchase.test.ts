@@ -3,7 +3,7 @@ import { addItem, cartLines, cartItemKey, normalizeCart, setQuantity } from './c
 import { parseEuroCents, MAX_STORED_CENTS } from './money';
 import { shopProducts } from './shop';
 import { buildOrderLines, centsToAmount, orderTotalCents } from './shop-checkout';
-import { discountForLines } from './discount';
+import { checkoutDiscount } from './discount';
 const value = shopProducts.find(p => p.name === 'Individueller Wunschbetrag');
 const fixed = shopProducts.find(p => p.name === '60 Minuten Royal Thai Massage – ohne Öl');
 if (!value || !fixed) throw new Error('test catalog products missing');
@@ -45,10 +45,10 @@ test('ungültige Serverbeträge und manipulierte Festpreise abgelehnt', () => {
   expect(buildOrderLines([{ productId: fixedId, quantity: 1, amountCents: 1 }])).toHaveProperty('error');
   expect(buildOrderLines([{ productId: fixedId, quantity: 1.5 }])).toHaveProperty('error');
 });
-test('ROYALKRABI20 reduziert im gemischten Warenkorb niemals Wunschbeträge', () => {
+test('Unbekannte Rabattcodes reduzieren Wunschbeträge und Festpreise nicht', () => {
   const built = buildOrderLines([{ productId: valueId, quantity: 1, amountCents: 12550 }, { productId: valueId, quantity: 1, amountCents: 8000 }, { productId: fixedId, quantity: 1 }]);
   if ('error' in built) throw new Error(built.error);
-  const result = discountForLines(built.lines,'ROYALKRABI20',new Date('2026-11-08T12:00:00+01:00'));
-  expect(result).toEqual({ ok: true, eligibleCents: 5900, discountCents: 1180 });
-  expect(orderTotalCents(built.lines)-1180).toBe(25270);
+  const result = checkoutDiscount(built.lines,'UNGUELTIG',new Date('2026-12-08T12:00:00Z'),'royalkrabi-thaimassage.de');
+  expect(result.ok).toBe(false);
+  expect(orderTotalCents(built.lines)).toBe(26450);
 });

@@ -46,7 +46,7 @@ test('early start declaration is confirmed and kept out of the online checkout',
 const sampleOrder: EmailOrder = {
   id: '00000000-0000-4000-8000-000000000001', fullName: 'Max Mustermann', email: 'max@example.de', phone: '0123456789',
   delivery: 'post', street: 'Musterstr. 1', postalCode: '63075', city: 'Offenbach am Main', recipient: '', giftText: '', notes: '',
-  totalCents: 8000, discountCode: 'ROYALKRABI20', discountCents: 2000,
+  totalCents: 10000, discountCode: '', discountCents: 0,
   createdAt: '2026-11-10T10:00:00.000Z', paidAt: '2026-11-10T10:05:00.000Z', legalVersion: '2026-11-02-confirmed-review',
 };
 const sampleLines: EmailLine[] = [{ name: '60 Minuten Royal Thai Massage', kind: 'voucher', quantity: 1, unitPriceCents: 10000, subtotalCents: 10000, validityMonths: 24 }];
@@ -74,15 +74,4 @@ test('review notes keep the legal check points instead of silent release', () =>
   expect(review).toContain('Eingangsbestätigungspflicht');
   expect(review).toContain(withdrawalEmail);
   expect(review).toContain('356a');
-});
-
-test('final discount window: 07.11.2026 00:00 to 21.11.2026 23:59 Berlin, normal price outside', async () => {
-  const { verifyDiscountAtPayment } = await import('./discount');
-  const { openingPaymentNotice } = await import('./purchase-rules');
-  expect(verifyDiscountAtPayment('ROYALKRABI20', new Date('2026-11-06T22:59:59Z')).applies).toBe(false);
-  expect(verifyDiscountAtPayment('ROYALKRABI20', new Date('2026-11-06T23:00:00Z')).applies).toBe(true);
-  expect(verifyDiscountAtPayment('ROYALKRABI20', new Date('2026-11-21T22:59:59Z')).applies).toBe(true);
-  expect(verifyDiscountAtPayment('ROYALKRABI20', new Date('2026-11-21T23:00:00Z')).applies).toBe(false);
-  expect(openingPaymentNotice).toContain('21.11.2026, 23:59 Uhr (Europe/Berlin)');
-  expect(openingPaymentNotice).not.toMatch(/manuell|Nachbelastung|Erstattung/);
 });

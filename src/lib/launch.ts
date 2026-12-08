@@ -11,7 +11,7 @@ export const launch = {
   welcome: "Willkommen bei Royal Krabi Serenity Thaimassage",
   introduction: "Unsere neue Website entsteht gerade mit viel Liebe zum Detail. Schon bald findest du hier unsere Massagen, Angebote und alle Informationen für deine persönliche Auszeit.",
   updateHeading: "Unsere neue Website ist bald für Sie da",
-  updateText: "Schon bald finden Sie hier alle Massagen, Angebote und Informationen. Über den QR-Code auf Ihrem Flyer kommen Sie jederzeit auf diese Seite zurück.",
+  updateText: "Schon bald finden Sie hier alle Massagen, Angebote und Informationen.",
   pendingStatus: "Website-Start: Termin folgt",
   permanentUrl: "https://royalkrabi-thaimassage.de",
 };
@@ -43,7 +43,7 @@ export function isPublicComingSoon(hostname: string) {
 }
 
 export function isLaunchPage(path: string) {
-  return ["/", "/impressum", "/datenschutz", "/jobs", "/flyer", "/widerruf"].includes(path);
+  return ["/", "/impressum", "/datenschutz", "/jobs", "/widerruf"].includes(path);
 }
 
 /** Public login shell only; all operator data operations independently require an admin role. */
@@ -61,7 +61,6 @@ export function shouldRedirectDuringLaunch(url: URL, withdrawalRpcPaths: readonl
   if (/^\/(?:assets|__l5e\/assets-v1)\//.test(url.pathname)) return false;
   if (url.pathname === "/api/public/sumup-webhook") return false;
   if (url.pathname === "/api/public/bewerbung") return false;
-  if (url.pathname === "/api/public/flyer-image") return false;
   if (["/favicon.png", "/favicon.ico", "/robots.txt", "/sitemap.xml", "/llms.txt", "/.well-known/ard.json"].includes(url.pathname)) return false;
   return true;
 }

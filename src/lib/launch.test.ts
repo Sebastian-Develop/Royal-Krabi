@@ -5,11 +5,11 @@ test("No launch date or countdown is assumed without confirmation", () => {
   expect(launch.websiteStart).toBeNull();
   expect(websiteStartStatus()).toBe("Website-Start: Termin folgt");
 });
-test("Flyer destination stays the permanent primary address", () => {
+test("Permanent primary address stays unchanged", () => {
   expect(launch.permanentUrl).toBe("https://royalkrabi-thaimassage.de");
 });
 test("Public release: the full website is served on the live domain without redirects", () => {
-  for (const path of ["/", "/massagen-preise", "/gutscheine", "/abos", "/shop", "/warenkorb", "/checkout", "/termine", "/widerruf", "/impressum", "/datenschutz", "/cookies", "/jobs", "/flyer", "/verwaltung/widerrufe"]) {
+  for (const path of ["/", "/massagen-preise", "/gutscheine", "/abos", "/shop", "/warenkorb", "/checkout", "/termine", "/widerruf", "/impressum", "/datenschutz", "/cookies", "/jobs", "/verwaltung/widerrufe"]) {
     expect(shouldRedirectDuringLaunch(new URL(`https://royalkrabi-thaimassage.de${path}`))).toBe(false);
   }
   expect(isPublicComingSoon("royalkrabi-thaimassage.de")).toBe(false);

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { buildOrderLines, centsToAmount, checkoutRequestSchema, orderTotalCents, validityMonthsFor } from "./shop-checkout";
-import { checkoutDiscount, discountPaymentDeadline, isDiscountExpiredAt, isTestCode, normalizeDiscountCode } from "./discount";
+import { checkoutDiscount, isTestCode, normalizeDiscountCode } from "./discount";
 
 const GENERIC_ERROR = "Die Bestellung konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch oder per E-Mail.";
 
@@ -27,12 +27,10 @@ export const createShopCheckout = createServerFn({ method: "POST" })
     if ("error" in built) return { ok: false, error: built.error };
     const subtotalCents = orderTotalCents(built.lines);
 
-    // Rabatt: Code, Aktionszeitraum und Berechtigung werden ausschließlich hier geprüft.
+    // Der separate Vorschau-Testcode wird ausschließlich serverseitig geprüft.
     let discountCents = 0;
     let discountCode = "";
-    // Nach Aktionsende wird ein eingegebener Code automatisch ignoriert:
-    // die Zahlungsseite wird ausschließlich zum normalen Preis erstellt.
-    if (data.discountCode && (isTestCode(data.discountCode) || !isDiscountExpiredAt(new Date()))) {
+    if (data.discountCode) {
       const discount = checkoutDiscount(built.lines, data.discountCode, new Date(), hostname);
       if (!discount.ok) return { ok: false, error: discount.error };
       discountCents = discount.discountCents;
@@ -59,12 +57,11 @@ export const createShopCheckout = createServerFn({ method: "POST" })
       .maybeSingle();
     if (existing) {
       if (existing.status === "paid") return { ok: false, error: "Diese Bestellung wurde bereits bezahlt." };
-      // Eine alte rabattierte Zahlungsseite darf nach Aktionsende nie wieder
-      // ausgegeben werden: verwerfen und neu zum normalen Preis berechnen lassen.
-      if (existing.discount_cents > 0 && !isTestCode(existing.discount_code) && isDiscountExpiredAt(new Date())) {
+      // Alte nicht mehr gültige Rabattseiten werden nicht erneut ausgegeben.
+      if (existing.discount_cents > 0 && !isTestCode(existing.discount_code)) {
         await supabaseAdmin.from("shop_payment_attempts").update({ status: "EXPIRED" }).eq("order_id", existing.id).eq("status", "PENDING");
         await supabaseAdmin.from("shop_orders").update({ status: "payment_failed" }).eq("id", existing.id).neq("status", "paid");
-        return { ok: false, restart: true, error: "Der Aktionszeitraum ist beendet. Der Preis wurde auf den normalen Preis korrigiert. Bitte senden Sie die Bestellung erneut ab." };
+        return { ok: false, restart: true, error: "Der bisherige Rabatt ist nicht mehr gültig. Bitte senden Sie die Bestellung zum aktuellen Preis erneut ab." };
       }
       const { data: openAttempt } = await supabaseAdmin
         .from("shop_payment_attempts")
@@ -151,7 +148,6 @@ export const createShopCheckout = createServerFn({ method: "POST" })
         merchantCode,
         redirectUrl,
         webhookUrl,
-        ...(discountCents > 0 && !isTestCode(discountCode) ? { validUntil: discountPaymentDeadline.toISOString() } : {}),
       });
     } catch (error) {
       // Unklarer Ausgang (z. B. Timeout): erst nach einer möglicherweise bereits

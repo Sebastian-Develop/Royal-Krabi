@@ -7,7 +7,7 @@ const order: EmailOrder = {
   id: "11111111-2222-3333-4444-555555555555",
   fullName: "Max Mustermann", email: "max@example.test", phone: "0123 456789", delivery: "post",
   street: "Musterstr. 1", postalCode: "63075", city: "Offenbach am Main", recipient: "", giftText: "", notes: "",
-  totalCents: 6800, discountCode: "ROYALKRABI20", discountCents: 1700,
+  totalCents: 6800, discountCode: "TESTCODE20", discountCents: 1700,
   createdAt: "2026-11-08T10:15:00.000Z", paidAt: "2026-11-08T10:19:00.000Z", legalVersion: CURRENT_LEGAL_VERSION,
 };
 const lines: EmailLine[] = [
@@ -25,7 +25,7 @@ describe("Kundenbestätigung nach Zahlung", () => {
     for (const part of [html, text]) {
       expect(part).toContain(order.id);
       expect(part).toContain("08.11.2026");
-      expect(part).toContain("ROYALKRABI20");
+      expect(part).toContain("TESTCODE20");
       expect(part).toContain("68,00");
       expect(part).toContain("DHL");
     }

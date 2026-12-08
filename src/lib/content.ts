@@ -1,4 +1,4 @@
-import { contractAcceptanceNotice, openingPaymentNotice, openingEligibilityNotice, massageVoucherPartialNotice, massageVoucherChangeNotice, priceIncreaseNotice, noCashPayoutNotice } from './purchase-rules';
+import { contractAcceptanceNotice, massageVoucherPartialNotice, massageVoucherChangeNotice, priceIncreaseNotice, noCashPayoutNotice } from './purchase-rules';
 export type Massage = { name: string; desc: string; prices: [number, number][]; category: "classic" | "premium" | "signature"; note?: string };
 export const categoryBadges = { classic: "KLASSISCH", premium: "PREMIUM", signature: "ROYAL KRABI SIGNATURE" } as const;
 export const partialBadge = "FOKUS";
@@ -85,16 +85,14 @@ export const subscriptionConditions = [
   "Jeder 5er Royalpass umfasst fünf, jeder 10er Royalpass zehn Massagen derselben Massageart und Dauer; einmalige Vorauszahlung ohne automatische Verlängerung.",
   "Massageart und Massage-Dauer sind beim Kauf festgelegt. Ein Wechsel ist nur nach vorheriger Vereinbarung möglich; ein Preisunterschied kann berechnet werden.",
   "Paarmassagen sind nicht Bestandteil der Einzel-Royalpässe.",
-  "Der Eröffnungsrabatt gilt für berechtigte Royalpässe ab 60 Minuten je Massage; mehrere Rabattaktionen werden nicht kombiniert.",
+  "Mehrere Rabattaktionen werden nicht kombiniert.",
   "Termine erfolgen nach Vereinbarung.",
   priceIncreaseNotice,
-  openingPaymentNotice,
   "Persönliche, nicht übertragbare Nutzung; Laufzeiten gemäß unseren AGB.",
 ];
 
 export const faqs = [
   ["Wann kommt der Kaufvertrag zustande?", contractAcceptanceNotice + ""],
-  ["Welcher Zeitpunkt gilt für den Eröffnungsrabatt?", openingPaymentNotice + " " + openingEligibilityNotice],
   ["Kann ich einen Massagegutschein teilweise einlösen?", massageVoucherPartialNotice + " Beispiel: Ein 90-Minuten-Massagegutschein wird zunächst für eine 60-Minuten-Massage genutzt. Es verbleiben 30 Minuten Guthaben, die später für dieselbe oder eine andere Massageart verwendet werden können. Preisunterschiede werden ausgeglichen."],
   ["Kann ich mit meinem Massagegutschein die Massageart wechseln?", massageVoucherChangeNotice],
   ["Was gilt bei einer Preiserhöhung nach dem Kauf?", priceIncreaseNotice],

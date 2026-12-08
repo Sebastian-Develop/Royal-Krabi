@@ -3,7 +3,7 @@ import { Briefcase } from "lucide-react";
 import logoMark from "@/assets/royal-krabi-logo-trimmed.webp";
 import { contact } from "@/lib/contact";
 import { launch, websiteStartStatus } from "@/lib/launch";
-import { OpeningInvitation } from "./opening-invitation";
+import { ChristmasPromotionSection } from "./christmas-promotion";
 import { SocialLinks } from "./social-links";
 
 export function LaunchHeader() {
@@ -16,7 +16,7 @@ export function LaunchFooter() {
 
 export function ComingSoon() {
   return <main className="coming-soon">
-    <OpeningInvitation/>
+    <ChristmasPromotionSection/>
     <div className="launch-jobs"><Link to="/jobs" search={{ ansicht: "coming-soon" }} className="btn btn-gold"><Briefcase size={18}/> JOBS BEI ROYAL KRABI – JETZT BEWERBEN</Link></div>
     <section className="launch-update" aria-labelledby="launch-update-title">
       <span className="launch-status"><span aria-hidden="true"/>{websiteStartStatus()}</span>

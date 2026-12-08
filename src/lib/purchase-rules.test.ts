@@ -1,7 +1,5 @@
 import { expect, test } from 'bun:test';
 import { canAcceptPurchase, canPartiallyRedeemMassageVoucher, confirmedPurchaseRules, priceIncreaseAppliesTo } from './purchase-rules';
-import { discountForLines, isDiscountActiveAt } from './discount';
-import { shopProducts } from './shop';
 import { legalTextsFor, WEBSITE_LEGAL_VERSION, CURRENT_ORDER_LEGAL_VERSION } from './legal-texts';
 
 test('contract requires verified full payment AND subsequent acceptance, receipt alone is insufficient', () => {
@@ -11,24 +9,6 @@ test('contract requires verified full payment AND subsequent acceptance, receipt
   expect(confirmedPurchaseRules.contract.receiptIsAcceptance).toBe(false);
   expect(confirmedPurchaseRules.contract.prePaymentCommunication).toBe(false);
   expect(confirmedPurchaseRules.contract.acceptanceChannel).toBe('payment_confirmation_email');
-});
-test('discount basis is verified full payment receipt, not order time', () => {
-  expect(confirmedPurchaseRules.discount.basis).toBe('verified_full_payment_receipt');
-  expect(isDiscountActiveAt(new Date('2026-11-06T22:59:59Z'))).toBe(false);
-  expect(isDiscountActiveAt(new Date('2026-11-06T23:00:00Z'))).toBe(true);
-  expect(isDiscountActiveAt(new Date('2026-11-21T22:59:59Z'))).toBe(true);
-  expect(isDiscountActiveAt(new Date('2026-11-21T23:00:00Z'))).toBe(false);
-});
-test('20 percent of displayed eligible voucher and pass prices, no custom value voucher discount', () => {
-  for (const kind of ['voucher', 'five', 'ten']) {
-    const product = shopProducts.find(p => p.kind === kind && p.duration === 60 && p.price !== null);
-    if (!product || product.price === null) throw new Error('missing fixed duration product');
-    const cents = Math.round(product.price * 100);
-    expect(discountForLines([{ productId: product.id, name: product.name, kind: product.kind, quantity: 1, unitPriceCents: cents, subtotalCents: cents }], 'ROYALKRABI20', new Date('2026-11-08T12:00:00Z'))).toEqual({ ok: true, eligibleCents: cents, discountCents: Math.round(cents * .2) });
-  }
-  const value = shopProducts.find(p => p.price === null);
-  if (!value) throw new Error('missing value voucher');
-  expect(discountForLines([{ productId: value.id, name: value.name, kind: value.kind, quantity: 1, unitPriceCents: 10000, subtotalCents: 10000 }], 'ROYALKRABI20', new Date('2026-11-08T12:00:00Z')).ok).toBe(false);
 });
 test('60, 90 and 120 minute vouchers allow partial use retaining unused minutes', () => {
   expect([30,60,90,120].map(canPartiallyRedeemMassageVoucher)).toEqual([false,true,true,true]);

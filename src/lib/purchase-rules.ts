@@ -1,7 +1,6 @@
 /** Confirmed business decisions; not a legal release or a balance ledger. */
 export const confirmedPurchaseRules = {
   contract: { requiresVerifiedFullPayment: true, requiresSubsequentAcceptance: true, receiptIsAcceptance: false, prePaymentCommunication: false, acceptanceChannel: 'payment_confirmation_email' },
-  discount: { basis: 'verified_full_payment_receipt', code: 'ROYALKRABI20', percent: 20, minMinutes: 60, from: '2026-11-07', until: '2026-11-21', timezone: 'Europe/Berlin', valueVoucherEligible: false },
   massageVoucher: { partialDurations: [60, 90, 120], balanceBasis: 'unused_minutes', otherMassageAllowed: true, equalPriceSurcharge: 0, higherPriceDifferencePayable: true, lowerPriceBalanceRetained: true },
   priceIncrease: { appliesTo: ['fixed_massage_voucher', 'partial_massage_voucher_balance', 'five_royalpass', 'ten_royalpass'], currentPriceDifferencePayable: true },
   noCashPayout: { vouchers: true, royalPasses: true, statutoryRefundRightsUntouched: true },
@@ -16,8 +15,8 @@ export const priceIncreaseAppliesTo = (kind: string) => confirmedPurchaseRules.p
  * Bestätigungs-E-Mail, die zugleich die ausdrückliche Annahme der Bestellung erklärt.
  */
 export const contractAcceptanceNotice = 'Ein Kaufvertrag kommt zustande, sobald der vollständige Zahlungseingang unabhängig verifiziert wurde und Royal Krabi die Bestellung mit der anschließenden Bestätigungs-E-Mail ausdrücklich annimmt. Vor der verifizierten Zahlung werden keine E-Mails oder Bestätigungen versendet; Warenkorb, Bestellübermittlung sowie abgebrochene oder fehlgeschlagene Zahlungen lösen weder Kundenkommunikation noch einen Vertragsschluss aus.';
+/** Historical clause retained solely because the operator explicitly kept the current AGB unchanged on 08.12.2026. */
 export const openingPaymentNotice = 'Der Rabattcode ROYALKRABI20 gilt ausschließlich für Bestellungen, deren verifizierter vollständiger Zahlungseingang vom 07.11.2026, 00:00 Uhr bis einschließlich 21.11.2026, 23:59 Uhr (Europe/Berlin) erfolgt. Vor dem 07.11.2026 und ab dem 22.11.2026 gilt der normale Preis. Der im Warenkorb angezeigte Rabatt ist eine vorläufige Vorkalkulation und wird erst bei verifiziertem Zahlungseingang verbindlich geprüft.';
-export const openingEligibilityNotice = 'ROYALKRABI20: 20 % auf berechtigte Massageangebote ab 60 Minuten, Massagegutscheine mit festgelegter Dauer ab 60 Minuten und 5er/10er Royalpässe ab 60 Minuten je Massage. Berechnungsbasis ist der ausgewiesene Verkaufs- beziehungsweise Paketpreis. Kein Eröffnungsrabatt auf Wertgutschein · Wunschbetrag.';
 export const massageVoucherPartialNotice = 'Massagegutscheine mit einer Dauer von 60, 90 oder 120 Minuten können teilweise eingelöst werden. Der verbleibende Gutscheinwert entspricht der noch nicht in Anspruch genommenen Massagedauer und kann für eine weitere Massage derselben oder einer anderen Massageart verwendet werden.';
 export const massageVoucherChangeNotice = 'Ein Wechsel zu einer anderen Massageart ist möglich. Bei gleicher Dauer und gleichem Preis erfolgt kein Aufschlag. Bei einem höheren Preis wird die Differenz zugezahlt. Bei einem geringeren Preis verbleibt der entsprechende Restwert auf dem Massagegutschein.';
 export const priceIncreaseNotice = 'Bei einer Preiserhöhung nach Kauf wird bei Massagegutscheinen mit fester Dauer, Restguthaben aus teilweise eingelösten Massagegutscheinen sowie 5er und 10er Royalpässen die Differenz zum aktuell geltenden Preis zugezahlt.';
