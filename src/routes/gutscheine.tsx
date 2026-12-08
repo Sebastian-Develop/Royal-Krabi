@@ -16,5 +16,5 @@ export const Route = createFileRoute("/gutscheine")({
       { name: "twitter:image", content: absoluteUrl(christmasShareImage.url) },
     ] };
   },
-  component: () => <ShopProductsPage kinds={["voucher"]} title="Massagegutschein Offenbach" intro="Schenken Sie Zeit, Ruhe und Wohlbefinden – für besondere Menschen." lead="Gutscheine für ausgewählte Massagen – ein Geschenk, das in Erinnerung bleibt."/>,
+  component: () => <ShopProductsPage kinds={["voucher"]} title="Massagegutschein Offenbach" intro="Schenken Sie Zeit, Ruhe und Wohlbefinden – für besondere Menschen."/>,
 });

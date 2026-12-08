@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] 08.12.2026: Weihnachtsmänner deutlich größer (Desktop 132 px, Mobil 88 px), damit das Weihnachtsangebot sofort erkennbar ist; Überlagerungen mit Text und Buttons auf Desktop und Mobil prüfen.
+- [x] 08.12.2026: Weihnachtsmänner deutlich größer (Desktop 132 px, Mobil 88 px), damit das Weihnachtsangebot sofort erkennbar ist; Überlagerungen mit Text und Buttons auf Desktop und Mobil geprüft.
 - [x] 08.12.2026: Kundenrelevante Weihnachts-Gutscheinregeln aus der Mitarbeiterinformation als neue freigegebene AGB-Fassung ergänzt; Weihnachtsaktion und AGB veröffentlicht und auf der Hauptdomain mit HTTP 200 geprüft. 287 Tests bestanden, Build OK, Desktop/Mobil ohne Überlauf oder Laufzeitfehler. Historische Fassungen und Bestelldokumente unverändert; keine echten Vorgänge. Zusätzliche GitHub-API-Synchronisierung durch Plattformbeschränkung abgebrochen; lokale Commits gespeichert.
 - [x] 08.12.2026: Alte Eröffnungsaktion aus Startseite, Gutscheinen, FAQ, Kasse, Sitemap und eigenen Flyer-/API-Routen entfernt; Christmas Gutschein-Special 07.–31.12.2026 mit Top-Banner, Hero, drei Bonusstufen, Beispielen, Regeln, neuem optimiertem Bild, SEO/Share-Bild und automatischem Ablauf ergänzt. Alte Rabattlogik entfernt; abgelaufener Vorschau-Testcode bleibt geschützt. Aktuelle AGB ausdrücklich unverändert. 275 Tests bestanden, Build OK; Desktop/Mobil ohne Überläufe oder Laufzeitfehler geprüft. Keine echten Käufe/Zahlungen/E-Mails, nicht veröffentlicht.
 - [x] 08.12.2026: Weihnachtliche Darstellung mit zwölf langsamen CSS-Schneeflocken (mobil sechs), zwei dezenten Weihnachtsmann-SVGs und reduzierter Bewegung ohne Schnee umgesetzt; keine automatischen Popups oder Chat-Elemente.
@@ -18,3 +18,5 @@
 - [ ] Offene Prüfungen (nur durch echte Nutzervorgänge prüfbar): reguläre Gutschein-/Royalpass-Aktivierung und Guthaben, Zahlung ohne Browser-Rückkehr, Widerrufserfassung in der Verwaltung, manuelle Rückerstattung.
 
 - [x] 07.11.2026: Flyer-Pop-up automatisch beim Seitenaufruf (Startseite + Coming-soon), einmal pro Sitzung; Veröffentlichung vom Nutzer angefordert.
+- [x] 08.12.2026: Smart Header (Auto-Hide) für die ganze Website: Aktionsleiste und obere Leiste verschwinden sanft beim Runterscrollen und kommen beim Hochscrollen sofort zurück; nur Scrollverhalten ändern, Design/Texte unverändert; keine Veröffentlichung.
+- [x] 08.12.2026: Einleitungsblock ("FREUDE SCHENKEN · RUHE GENIESSEN / Eine Auszeit, die bleibt") auf der Gutscheinseite komplett entfernen; "Jetzt Gutschein sichern" und beide Weihnachtsmänner führen direkt zur Gutscheinseite.

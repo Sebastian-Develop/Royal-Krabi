@@ -21,6 +21,7 @@ import { getPreviewTestMode } from "../lib/preview-test-mode";
 import { getPublicLaunchMode } from "../lib/launch-mode";
 import { isLaunchPage, isOperatorPage, launch, previewPaymentWarning } from "../lib/launch";
 import { ChristmasAtmosphere, ChristmasTopBanner } from "../components/christmas-promotion";
+import { SiteChrome } from "../components/site-chrome";
 
 function NotFoundComponent() {
   return (
@@ -157,8 +158,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {showChristmas && <><ChristmasTopBanner/><ChristmasAtmosphere/></>}
-      {launchShell ? <LaunchHeader/> : <SiteHeader />}
+      {showChristmas && <ChristmasAtmosphere/>}
+      {launchShell ? <LaunchHeader/> : <SiteChrome>{showChristmas && <ChristmasTopBanner/>}<SiteHeader /></SiteChrome>}
       {previewTestMode && <aside className="border-b border-primary bg-background px-4 py-3 text-center text-sm font-semibold text-primary" role="note">{previewPaymentWarning}</aside>}
       <Outlet />
       {launchShell ? <LaunchFooter/> : <><SiteFooter /><GoldCursor /></>}

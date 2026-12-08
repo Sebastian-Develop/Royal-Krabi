@@ -17,7 +17,9 @@ export function useChristmasPromotionActive(): boolean {
 }
 
 export function ChristmasSanta({ className = "christmas-santa" }: { className?: string }) {
-  return <img className={className} data-santa="" src={santaMedallion.url} width={400} height={400} loading="lazy" decoding="async" alt="" aria-hidden="true" draggable={false}/>;
+  return <Link to="/gutscheine" hash="shop-section-voucher" className={className} aria-label="Zu den Gutscheinen">
+    <img data-santa="" src={santaMedallion.url} width={400} height={400} loading="lazy" decoding="async" alt="" aria-hidden="true" draggable={false}/>
+  </Link>;
 }
 
 const snowflakes = [
@@ -40,7 +42,7 @@ export function ChristmasTopBanner() {
   return <aside className="christmas-top-banner" aria-label={christmasPromotion.title}>
     <div className="christmas-top-banner-inner container">
       <p><span className="christmas-banner-long">{christmasPromotion.banner}</span><span className="christmas-banner-short">{christmasPromotion.bannerShort}</span></p>
-      <Link to="/gutscheine" hash="weihnachtsaktion" className="christmas-banner-link" aria-label={christmasPromotion.bannerCta}><span className="christmas-banner-cta">{christmasPromotion.bannerCta}</span><ArrowRight size={16} aria-hidden="true"/></Link>
+      <Link to="/gutscheine" hash="shop-section-voucher" className="christmas-banner-link" aria-label={christmasPromotion.bannerCta}><span className="christmas-banner-cta">{christmasPromotion.bannerCta}</span><ArrowRight size={16} aria-hidden="true"/></Link>
     </div>
   </aside>;
 }
@@ -55,7 +57,7 @@ export function ChristmasPromotionSection() {
         <h2 id="christmas-title">{christmasPromotion.title}</h2>
         <p className="christmas-intro">Gutscheine verschenken und zusätzlich einen Bonusgutschein erhalten.</p>
         <p className="christmas-period">Aktionszeitraum: {christmasPromotion.period}<br/>Gültig für Wertgutscheine und Massagegutscheine.</p>
-        <Link to="/gutscheine" className="btn christmas-button">{christmasPromotion.bannerCta}<ArrowRight size={17} aria-hidden="true"/></Link>
+        <Link to="/gutscheine" hash="shop-section-voucher" className="btn christmas-button">{christmasPromotion.bannerCta}<ArrowRight size={17} aria-hidden="true"/></Link>
       </div>
       <div className="christmas-promotion-visual">
         <img src={christmasImage.url} width={1672} height={941} loading="lazy" alt="Cremefarbene Gutscheinkarten mit bordeauxroten Schleifen, Tannenzweigen, Kerzen und goldenen Thai-Ornamenten"/>
