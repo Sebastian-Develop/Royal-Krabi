@@ -27,10 +27,10 @@ test('passes personal, vouchers transferable', () => {
   expect(draftBusinessRules.passesTransferable).toBe(false);
   expect(draftBusinessRules.vouchersTransferable).toBe(true);
 });
-test('released 02.11 version enables sales; older drafts stay unreleased', () => {
-  expect(WEBSITE_LEGAL_VERSION).toBe('2026-11-02-confirmed-review');
+test('released Christmas supplement enables sales; older drafts stay unreleased', () => {
+  expect(WEBSITE_LEGAL_VERSION).toBe('2026-12-08-christmas-confirmed');
   expect(legalTextsFor(WEBSITE_LEGAL_VERSION).released).toBe(true);
-  expect(CURRENT_ORDER_LEGAL_VERSION).toBe('2026-11-02-confirmed-review');
+  expect(CURRENT_ORDER_LEGAL_VERSION).toBe('2026-12-08-christmas-confirmed');
   expect(orderLegalReleaseError()).toBeNull();
   expect(shopPolicy.salesEnabled).toBe(true);
   expect(legalTextsFor('2026-11-01-review').released).toBe(false);

@@ -36,6 +36,7 @@ import { Route as WarenkorbRouteImport } from './routes/warenkorb'
 import { Route as WiderrufRouteImport } from './routes/widerruf'
 import { Route as VerwaltungWiderrufeRouteImport } from './routes/verwaltung.widerrufe'
 import { Route as ApiPublicBewerbungRouteImport } from './routes/api/public/bewerbung'
+import { Route as ApiPublicPaymentRemindersRouteImport } from './routes/api/public/payment-reminders'
 import { Route as ApiPublicSumupWebhookRouteImport } from './routes/api/public/sumup-webhook'
 import { Route as LovableEmailAuthPreviewRouteImport } from './routes/lovable/email/auth/preview'
 import { Route as LovableEmailAuthWebhookRouteImport } from './routes/lovable/email/auth/webhook'
@@ -175,6 +176,12 @@ const ApiPublicBewerbungRoute = ApiPublicBewerbungRouteImport.update({
   path: '/api/public/bewerbung',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentRemindersRoute =
+  ApiPublicPaymentRemindersRouteImport.update({
+    id: '/api/public/payment-reminders',
+    path: '/api/public/payment-reminders',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSumupWebhookRoute = ApiPublicSumupWebhookRouteImport.update({
   id: '/api/public/sumup-webhook',
   path: '/api/public/sumup-webhook',
@@ -219,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
+  '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -251,6 +259,7 @@ export interface FileRoutesByTo {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
+  '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -284,6 +293,7 @@ export interface FileRoutesById {
   '/widerruf': typeof WiderrufRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
+  '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
   '/api/public/sumup-webhook': typeof ApiPublicSumupWebhookRoute
   '/lovable/email/auth/preview': typeof LovableEmailAuthPreviewRoute
   '/lovable/email/auth/webhook': typeof LovableEmailAuthWebhookRoute
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
+    | '/api/public/payment-reminders'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -350,6 +361,7 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
+    | '/api/public/payment-reminders'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -382,6 +394,7 @@ export interface FileRouteTypes {
     | '/widerruf'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
+    | '/api/public/payment-reminders'
     | '/api/public/sumup-webhook'
     | '/lovable/email/auth/preview'
     | '/lovable/email/auth/webhook'
@@ -415,6 +428,7 @@ export interface RootRouteChildren {
   WiderrufRoute: typeof WiderrufRoute
   VerwaltungWiderrufeRoute: typeof VerwaltungWiderrufeRoute
   ApiPublicBewerbungRoute: typeof ApiPublicBewerbungRoute
+  ApiPublicPaymentRemindersRoute: typeof ApiPublicPaymentRemindersRoute
   ApiPublicSumupWebhookRoute: typeof ApiPublicSumupWebhookRoute
   LovableEmailAuthPreviewRoute: typeof LovableEmailAuthPreviewRoute
   LovableEmailAuthWebhookRoute: typeof LovableEmailAuthWebhookRoute
@@ -611,6 +625,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBewerbungRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payment-reminders': {
+      id: '/api/public/payment-reminders'
+      path: '/api/public/payment-reminders'
+      fullPath: '/api/public/payment-reminders'
+      preLoaderRoute: typeof ApiPublicPaymentRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/sumup-webhook': {
       id: '/api/public/sumup-webhook'
       path: '/api/public/sumup-webhook'
@@ -663,6 +684,7 @@ const rootRouteChildren: RootRouteChildren = {
   WiderrufRoute: WiderrufRoute,
   VerwaltungWiderrufeRoute: VerwaltungWiderrufeRoute,
   ApiPublicBewerbungRoute: ApiPublicBewerbungRoute,
+  ApiPublicPaymentRemindersRoute: ApiPublicPaymentRemindersRoute,
   ApiPublicSumupWebhookRoute: ApiPublicSumupWebhookRoute,
   LovableEmailAuthPreviewRoute: LovableEmailAuthPreviewRoute,
   LovableEmailAuthWebhookRoute: LovableEmailAuthWebhookRoute,

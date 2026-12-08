@@ -1,5 +1,6 @@
 import previousDraft from './legal-20261102-review.json';
 import { legalDraftAgb, legalDraftWithdrawal, legalDraftForm } from './legal-draft';
+import { CHRISTMAS_AGB_DRAFT_VERSION, CHRISTMAS_AGB_VERSION, christmasAgbSupplement } from './christmas-legal-draft';
 /**
  * Versionierte Rechtstexte für Bestellunterlagen (PDF-Anhänge).
  * Jede Bestellung speichert ihre Textfassung; spätere Änderungen an einer
@@ -293,11 +294,21 @@ const v20261102Confirmed: LegalTextVersion = {
   // Privacy review is separate; retaining its previous draft never constitutes a release.
   ...(v20261101.datenschutz ? { datenschutz: structuredClone(v20261101.datenschutz) } : {}),
 };
-const LEGAL_VERSIONS: Record<string, LegalTextVersion> = { [v20261021.version]: v20261021, [v20261101.version]: v20261101, [v20261102.version]: v20261102, [v20261102Confirmed.version]: v20261102Confirmed };
+const v20261208ChristmasDraft: LegalTextVersion = {
+  ...structuredClone(v20261102Confirmed),
+  version: CHRISTMAS_AGB_DRAFT_VERSION,
+  released: false,
+  agb: [...structuredClone(v20261102Confirmed.agb), structuredClone(christmasAgbSupplement)],
+};
+/** Operator approved publication of the appendix on 08.12.2026. */
+const v20261208ChristmasConfirmed: LegalTextVersion = {
+  ...structuredClone(v20261208ChristmasDraft), version: CHRISTMAS_AGB_VERSION, released: true,
+};
+const LEGAL_VERSIONS: Record<string, LegalTextVersion> = { [v20261021.version]: v20261021, [v20261101.version]: v20261101, [v20261102.version]: v20261102, [v20261102Confirmed.version]: v20261102Confirmed, [v20261208ChristmasDraft.version]: v20261208ChristmasDraft, [v20261208ChristmasConfirmed.version]: v20261208ChristmasConfirmed };
 export const CURRENT_LEGAL_VERSION = v20261021.version;
-export const WEBSITE_LEGAL_VERSION = v20261102Confirmed.version;
-/** Released by the operator on 02.11.2026 (AGB, Widerruf, Musterformular, Datenschutz). */
-export const CURRENT_ORDER_LEGAL_VERSION: string | null = v20261102Confirmed.version;
+export const WEBSITE_LEGAL_VERSION = v20261208ChristmasConfirmed.version;
+/** New orders use the approved supplement; historical orders retain their stored version. */
+export const CURRENT_ORDER_LEGAL_VERSION: string | null = v20261208ChristmasConfirmed.version;
 export function legalTextsFor(version: string | null | undefined): LegalTextVersion {
   const entry = version ? LEGAL_VERSIONS[version] : undefined;
   if (!entry) throw new Error('Die gespeicherte Rechtstextfassung ist nicht verfügbar. Kein Versand mit Ersatztexten.');

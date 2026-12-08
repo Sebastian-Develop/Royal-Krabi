@@ -24,9 +24,9 @@ test('price increases apply to fixed vouchers, partial balances and both passes,
   expect(['fixed_massage_voucher','partial_massage_voucher_balance','five_royalpass','ten_royalpass','value_voucher'].map(priceIncreaseAppliesTo)).toEqual([true,true,true,true,false]);
   expect(confirmedPurchaseRules.priceIncrease.currentPriceDifferencePayable).toBe(true);
 });
-test('superseded draft remains distinct and released 02.11 version drives checkout', () => {
+test('superseded draft remains distinct and released Christmas version drives checkout', () => {
   expect(legalTextsFor('2026-11-02-review').version).toBe('2026-11-02-review');
-  expect(WEBSITE_LEGAL_VERSION).toBe('2026-11-02-confirmed-review');
+  expect(WEBSITE_LEGAL_VERSION).toBe('2026-12-08-christmas-confirmed');
   expect(legalTextsFor(WEBSITE_LEGAL_VERSION).released).toBe(true);
-  expect(CURRENT_ORDER_LEGAL_VERSION).toBe('2026-11-02-confirmed-review');
+  expect(CURRENT_ORDER_LEGAL_VERSION).toBe('2026-12-08-christmas-confirmed');
 });

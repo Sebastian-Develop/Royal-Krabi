@@ -1,1 +1,61 @@
-ZXhwb3J0IGNvbnN0IGNvbnRhY3QgPSB7CiAgbmFtZTogIlJveWFsIEtyYWJpIFNlcmVuaXR5IFRoYWltYXNzYWdlIiwKICBvd25lcjogIkppcmF5dXQgUnVka2xhbmciLAogIHN0cmVldDogIk9mZmVuYmFjaGVyIFN0ci4gMzIiLAogIGNpdHk6ICI2MzA3NSBPZmZlbmJhY2ggYW0gTWFpbiIsCiAgcGhvbmU6ICIwNjkgNjA1MTE4ODQiLAogIHBob25lSHJlZjogInRlbDorNDk2OTYwNTExODg0IiwKICBlbWFpbDogImtvbnRha3RAcm95YWxrcmFiaS10aGFpbWFzc2FnZS5kZSIsCiAgd2Vic2l0ZTogImh0dHBzOi8vcm95YWxrcmFiaS10aGFpbWFzc2FnZS5kZSIsCiAgaG91cnNPcGVuOiAiRGllbnN0YWcgYmlzIFNhbXN0YWc6IDEwOjAw4oCTMjA6MDAgVWhyIiwKICBob3Vyc1Nob3J0OiAiRGku4oCTU2EuOiAxMDowMOKAkzIwOjAwIFVociIsCiAgaG91cnNTaG9ydENsb3NlZDogIlNvLiAmIE1vLjogZ2VzY2hsb3NzZW4iLAogIGhvdXJzQ2xvc2VkOiAiU29ubnRhZyB1bmQgTW9udGFnIGdlc2NobG9zc2VuIiwKICBhcHBvaW50bWVudFJ1bGU6ICJNYXNzYWdlbiBudXIgbmFjaCB2b3JoZXJpZ2VyIFRlcm1pbnZlcmVpbmJhcnVuZyIsCn07CgovKiogU2luZ2xlIHNvdXJjZSBmb3IgdGhlIHN0dWRpbyByb3V0ZS4gRXZlcnkgZGlzcGxheWVkIGFkZHJlc3MgbGlua3MgdG8gdGhpcyBleGFjdCBVUkwuICovCmV4cG9ydCBjb25zdCBtYXBzUm91dGVVcmwgPSAiaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS9tYXBzL2Rpci8/YXBpPTEmZGVzdGluYXRpb249T2ZmZW5iYWNoZXIrU3RyLiszMiUyQys2MzA3NStPZmZlbmJhY2grYW0rTWFpbiI7Ci8qKiBTY3JlZW4tcmVhZGVyIGFuZCB0b29sdGlwIGhpbnQgZm9yIGFkZHJlc3MgbGlua3MuICovCmV4cG9ydCBjb25zdCBtYXBzUm91dGVIaW50ID0gIlJvdXRlIHp1IFJveWFsIEtyYWJpIFNlcmVuaXR5IFRoYWltYXNzYWdlIGluIEdvb2dsZSBNYXBzIMO2ZmZuZW4iOwoKZXhwb3J0IGNvbnN0IGVtYWlsU3ViamVjdCA9ICJBbmZyYWdlIFRlcm1pbiDigJMgUm95YWwgS3JhYmkgU2VyZW5pdHkgVGhhaW1hc3NhZ2UiOwoKZXhwb3J0IGNvbnN0IGVtYWlsVGVtcGxhdGUgPSBgR3V0ZW4gVGFnLAoKaWNoIG3DtmNodGUgZ2VybmUgZWluZW4gVGVybWluIGbDvHIgZWluZSBUaGFpLU1hc3NhZ2UgdmVyZWluYmFyZW4uCgpNZWluIGdld8O8bnNjaHRlciBUZXJtaW46CkRhdHVtOgpVaHJ6ZWl0OgoKR2V3w7xuc2NodGUgTWFzc2FnZToKCkFuemFobCBkZXIgUGVyc29uZW46CgpNZWluIE5hbWU6ClRlbGVmb25udW1tZXI6CgpCaXR0ZSBiZXN0w6R0aWdlbiBTaWUgbWlyIGdlcm5lLCBvYiBkZXIgVGVybWluIHZlcmbDvGdiYXIgaXN0LgoKVmllbGVuIERhbmsgdW5kIGZyZXVuZGxpY2hlIEdyw7zDn2UKW05hbWVdYDsKCmV4cG9ydCBjb25zdCBtYWlsSHJlZiA9IGBtYWlsdG86JHtjb250YWN0LmVtYWlsfT9zdWJqZWN0PSR7ZW5jb2RlVVJJQ29tcG9uZW50KGVtYWlsU3ViamVjdCl9JmJvZHk9JHtlbmNvZGVVUklDb21wb25lbnQoZW1haWxUZW1wbGF0ZSl9YDsKLyoqIEFsbCBlbWFpbCBsaW5rcyBvcGVuIHRoZSBwcmVmaWxsZWQgdGVtcGxhdGUuICovCmV4cG9ydCBjb25zdCBtYWlsSHJlZlBsYWluID0gbWFpbEhyZWY7CgovKiogV2lkZXJydWYgYXVzc2NobGllw59saWNoIMO8YmVyIGRpZSBha3RpdmUgS29udGFrdGFkcmVzc2UgKDAyLjExLjIwMjYpLCBtaXQgb2RlciBvaG5lIEZvcm11bGFyLiAqLwpleHBvcnQgY29uc3Qgd2l0aGRyYXdhbEVtYWlsID0gY29udGFjdC5lbWFpbDsKLyoqIFdpdGhkcmF3YWwgY29udGFjdCBtdXN0IG5vdCBvcGVuIHRoZSBhcHBvaW50bWVudCByZXF1ZXN0IHRlbXBsYXRlLiAqLwpleHBvcnQgY29uc3Qgd2l0aGRyYXdhbE1haWxIcmVmID0gYG1haWx0bzoke3dpdGhkcmF3YWxFbWFpbH0/c3ViamVjdD0ke2VuY29kZVVSSUNvbXBvbmVudCgiV2lkZXJydWYg4oCTIFJveWFsIEtyYWJpIFNlcmVuaXR5IFRoYWltYXNzYWdlIil9YDsKCi8qKiBTaWduYXR1cmUgbWFzc2FnZSBpbnF1aXJ5OiBzdGFuZGFyZCBhcHBvaW50bWVudCByZXF1ZXN0IHdpdGggdGhlIG1hc3NhZ2UgcHJlZmlsbGVkLiAqLwpleHBvcnQgY29uc3Qgc2lnbmF0dXJlTWFzc2FnZU5hbWUgPSAiUm95YWwgU291bmQgSGVhbGluZyDigJMgUm95YWwgS3JhYmkgU2lnbmF0dXJlIjsKZXhwb3J0IGNvbnN0IHNpZ25hdHVyZU1haWxIcmVmID0gYG1haWx0bzoke2NvbnRhY3QuZW1haWx9P3N1YmplY3Q9JHtlbmNvZGVVUklDb21wb25lbnQoZW1haWxTdWJqZWN0KX0mYm9keT0ke2VuY29kZVVSSUNvbXBvbmVudChlbWFpbFRlbXBsYXRlLnJlcGxhY2UoIkdld8O8bnNjaHRlIE1hc3NhZ2U6IiwgYEdld8O8bnNjaHRlIE1hc3NhZ2U6ICR7c2lnbmF0dXJlTWFzc2FnZU5hbWV9YCkpfWA7CgovKiogRXhwbGljaXRseSBjb25maXJtZWQgb3BlcmF0b3Igbm90aWNlIHJlY2lwaWVudDsgbmV2ZXIgZGVyaXZlZCBmcm9tIGEgYnJvd3NlciByZXF1ZXN0LiAqLwpleHBvcnQgY29uc3Qgb3BlcmF0b3JOb3RpZmljYXRpb25FbWFpbCA9ICJrb250YWt0QHJveWFsa3JhYmktdGhhaW1hc3NhZ2UuZGUiOwpleHBvcnQgZnVuY3Rpb24gb3BlcmF0b3JDYXNlVXJsKGtpbmQ6ICJvcmRlciIgfCAid2l0aGRyYXdhbCIsIGlkOiBzdHJpbmcpIHsKICByZXR1cm4gYCR7Y29udGFjdC53ZWJzaXRlfS92ZXJ3YWx0dW5nL3dpZGVycnVmZT8ke2tpbmR9PSR7ZW5jb2RlVVJJQ29tcG9uZW50KGlkKX1gOwp9Cg==
+export const contact = {
+  name: "Royal Krabi Serenity Thaimassage",
+  owner: "Jirayut Rudklang",
+  street: "Offenbacher Str. 32",
+  city: "63075 Offenbach am Main",
+  phone: "069 60511884",
+  phoneHref: "tel:+496960511884",
+  email: "kontakt@royalkrabi-thaimassage.de",
+  website: "https://royalkrabi-thaimassage.de",
+  hoursOpen: "Dienstag bis Samstag: 10:00–20:00 Uhr",
+  hoursShort: "Di.–Sa.: 10:00–20:00 Uhr",
+  hoursShortClosed: "So. & Mo.: geschlossen",
+  hoursClosed: "Sonntag und Montag geschlossen",
+  appointmentRule: "Massagen nur nach vorheriger Terminvereinbarung",
+};
+
+/** Single source for the studio route. Every displayed address links to this exact URL. */
+export const mapsRouteUrl = "https://www.google.com/maps/dir/?api=1&destination=Offenbacher+Str.+32%2C+63075+Offenbach+am+Main";
+/** Screen-reader and tooltip hint for address links. */
+export const mapsRouteHint = "Route zu Royal Krabi Serenity Thaimassage in Google Maps öffnen";
+
+export const emailSubject = "Anfrage Termin – Royal Krabi Serenity Thaimassage";
+
+export const emailTemplate = `Guten Tag,
+
+ich möchte gerne einen Termin für eine Thai-Massage vereinbaren.
+
+Mein gewünschter Termin:
+Datum:
+Uhrzeit:
+
+Gewünschte Massage:
+
+Anzahl der Personen:
+
+Mein Name:
+Telefonnummer:
+
+Bitte bestätigen Sie mir gerne, ob der Termin verfügbar ist.
+
+Vielen Dank und freundliche Grüße
+[Name]`;
+
+export const mailHref = `mailto:${contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailTemplate)}`;
+/** All email links open the prefilled template. */
+export const mailHrefPlain = mailHref;
+
+/** Widerruf ausschließlich über die aktive Kontaktadresse (02.11.2026), mit oder ohne Formular. */
+export const withdrawalEmail = contact.email;
+/** Withdrawal contact must not open the appointment request template. */
+export const withdrawalMailHref = `mailto:${withdrawalEmail}?subject=${encodeURIComponent("Widerruf – Royal Krabi Serenity Thaimassage")}`;
+
+/** Signature massage inquiry: standard appointment request with the massage prefilled. */
+export const signatureMassageName = "Royal Sound Healing – Royal Krabi Signature";
+export const signatureMailHref = `mailto:${contact.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailTemplate.replace("Gewünschte Massage:", `Gewünschte Massage: ${signatureMassageName}`))}`;
+
+/** Explicitly confirmed operator notice recipient; never derived from a browser request. */
+export const operatorNotificationEmail = "kontakt@royalkrabi-thaimassage.de";
+export function operatorCaseUrl(kind: "order" | "withdrawal", id: string) {
+  return `${contact.website}/verwaltung/widerrufe?${kind}=${encodeURIComponent(id)}`;
+}

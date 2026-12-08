@@ -3,7 +3,7 @@ import { contact } from "./contact";
 import { brandEmailHtml, emailBlocks } from "./application-email";
 
 export const dispatchRequestSchema = z.object({ id: z.string().uuid(), previewToken: z.string().regex(/^[a-f0-9]{64}$/), confirmed: z.literal(true), retry: z.boolean().optional() });
-export type DispatchOrder = { id: string; full_name: string; email: string; status: string; paid_at: string | null; delivery: string; dispatch: DispatchRecord | null; digital_provision_url?: string | null; created_at?: string; total_cents?: number; phone?: string; street?: string; postal_code?: string; city?: string; items?: DispatchItem[]; email_history?: EmailHistory[] };
+export type DispatchOrder = { reminder_sent_at?: string | null; is_test?: boolean; id: string; full_name: string; email: string; status: string; paid_at: string | null; delivery: string; dispatch: DispatchRecord | null; digital_provision_url?: string | null; created_at?: string; total_cents?: number; phone?: string; street?: string; postal_code?: string; city?: string; items?: DispatchItem[]; email_history?: EmailHistory[] };
 export type EmailHistory = { at: string; kind: string; status: string; providerId: string | null; error: string | null };
 export type DispatchRecord = { fulfilledAt: string; operatorId: string; mode: string; emailStatus: "sending" | "sent" | "failed" | "uncertain"; emailAt: string | null; error: string | null; providerId?: string | null; attempt?: number; history?: EmailHistory[]; collectedAt?: string };
 export type DispatchItem = { product_name: string; product_kind: string; quantity: number };

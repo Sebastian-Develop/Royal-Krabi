@@ -71,6 +71,13 @@
       "when": 1794284035319,
       "tag": "0009_operator_retry_audit",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796739363976,
+      "tag": "0010_payment_reminders",
+      "breakpoints": true
     }
   ]
 }

@@ -8,7 +8,7 @@ export const listDispatchOrders = createServerFn({ method: "GET" }).middleware([
   if (error) throw new Error("Zugriffsprüfung nicht verfügbar.");
   requireDispatchOperator(data === true);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const result = await supabaseAdmin.from("shop_orders").select("id, created_at, full_name, email, phone, street, postal_code, city, total_cents, status, paid_at, delivery, dispatch").order("created_at", { ascending: false }).limit(200);
+  const result = await supabaseAdmin.from("shop_orders").select("id, created_at, full_name, email, phone, street, postal_code, city, total_cents, status, paid_at, delivery, dispatch, reminder_sent_at, is_test").order("created_at", { ascending: false }).limit(200);
   if (result.error) throw new Error("Bestellungen konnten nicht geladen werden.");
   const ids = result.data.map(o => o.id);
   if (!ids.length) return [] as DispatchOrder[];
@@ -75,4 +75,13 @@ export const retryOperatorNotice = createServerFn({ method: "POST" }).middleware
   if (saved.error) throw new Error("Anbieterergebnis konnte nicht gespeichert werden; nicht erneut auslösen.");
   if (outcome.accepted) await supabaseAdmin.from("shop_orders").update({ operator_notified_at: new Date().toISOString() }).eq("id", data.id);
   return { status: outcome.status, error: outcome.error };
+});
+
+export const sendPaymentReminderNow = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth]).inputValidator((input: unknown) => z.object({ id: z.string().uuid(), confirmed: z.literal(true) }).parse(input)).handler(async ({ context, data }) => {
+  const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+  if (role.error) throw new Error("Zugriffsprüfung nicht verfügbar.");
+  requireDispatchOperator(role.data === true);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { sendPaymentReminder } = await import("./payment-reminder.server");
+  return sendPaymentReminder(supabaseAdmin, data.id, { manual: true });
 });

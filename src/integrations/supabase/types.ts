@@ -26,6 +26,7 @@ export type Database = {
           retry_claimed_at: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error?: string | null
@@ -70,6 +71,7 @@ export type Database = {
           unit_price_cents: number
           validity_months: number | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           order_id: string
@@ -120,6 +122,7 @@ export type Database = {
           full_name: string
           gift_text: string
           id: string
+          is_test: boolean
           legal_version: string
           notes: string
           operator_email_claimed_at: string | null
@@ -130,11 +133,15 @@ export type Database = {
           phone: string
           postal_code: string
           recipient: string
+          reminder_claimed_at: string | null
+          reminder_count: number
+          reminder_sent_at: string | null
           status: string
           street: string
           submission_key: string | null
           total_cents: number
         }
+        ComputedFields: never
         Insert: {
           access_token?: string
           city?: string
@@ -152,6 +159,7 @@ export type Database = {
           full_name: string
           gift_text?: string
           id?: string
+          is_test?: boolean
           legal_version?: string
           notes?: string
           operator_email_claimed_at?: string | null
@@ -162,6 +170,9 @@ export type Database = {
           phone: string
           postal_code?: string
           recipient?: string
+          reminder_claimed_at?: string | null
+          reminder_count?: number
+          reminder_sent_at?: string | null
           status?: string
           street?: string
           submission_key?: string | null
@@ -184,6 +195,7 @@ export type Database = {
           full_name?: string
           gift_text?: string
           id?: string
+          is_test?: boolean
           legal_version?: string
           notes?: string
           operator_email_claimed_at?: string | null
@@ -194,6 +206,9 @@ export type Database = {
           phone?: string
           postal_code?: string
           recipient?: string
+          reminder_claimed_at?: string | null
+          reminder_count?: number
+          reminder_sent_at?: string | null
           status?: string
           street?: string
           submission_key?: string | null
@@ -211,6 +226,7 @@ export type Database = {
           sumup_checkout_id: string | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           hosted_checkout_url?: string | null
@@ -245,6 +261,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -261,7 +278,7 @@ export type Database = {
         Row: {
           declaration: string
           email: string
-          email_history: Json
+          email_history: NonNullable<Json>
           full_name: string
           handling_status: string
           id: string
@@ -275,10 +292,11 @@ export type Database = {
           updated_at: string | null
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
           declaration: string
           email: string
-          email_history?: Json
+          email_history?: NonNullable<Json>
           full_name: string
           handling_status?: string
           id?: string
@@ -295,7 +313,7 @@ export type Database = {
         Update: {
           declaration?: string
           email?: string
-          email_history?: Json
+          email_history?: NonNullable<Json>
           full_name?: string
           handling_status?: string
           id?: string

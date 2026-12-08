@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { PageHero, ContactButtons } from "@/components/site";
 import { pageHead } from "@/lib/meta";
-import { getShopOrderStatus, type ShopOrderStatusResult } from "@/lib/shop-checkout.functions";
+import { getShopOrderStatus, restartShopPayment, type ShopOrderStatusResult } from "@/lib/shop-checkout.functions";
 
 import { contractAcceptanceNotice } from "@/lib/purchase-rules";
 
@@ -41,6 +41,20 @@ const STATUS_TEXT: Record<ShopOrderStatusResult["status"], { heading: string; bo
 function Page() {
   const { bestellung, schluessel } = Route.useSearch();
   const checkStatus = useServerFn(getShopOrderStatus);
+  const restart = useServerFn(restartShopPayment);
+  const [restarting, setRestarting] = useState(false);
+  const [restartError, setRestartError] = useState("");
+  async function startPayment() {
+    if (restarting) return;
+    setRestarting(true); setRestartError("");
+    try {
+      const r = await restart({ data: { orderId: bestellung, token: schluessel } });
+      if (r.ok) { window.location.href = r.hostedUrl; return; }
+      if (r.paid) setResult(await checkStatus({ data: { orderId: bestellung, token: schluessel } }));
+      else setRestartError(r.error);
+    } catch { setRestartError("Die Zahlung konnte gerade nicht gestartet werden. Bitte versuchen Sie es erneut."); }
+    setRestarting(false);
+  }
   const [result, setResult] = useState<ShopOrderStatusResult | "loading" | "none">(bestellung && schluessel ? "loading" : "none");
 
   useEffect(() => {
@@ -66,6 +80,10 @@ function Page() {
     {status !== "none" && status !== "loading" && <>
       <h2>{STATUS_TEXT[status].heading}</h2>
       <p>{STATUS_TEXT[status].body}</p>
+      {(status === "pending" || status === "failed") && orderedAt && Date.now() - Date.parse(orderedAt) <= 48 * 3600_000 && <div className="contact-buttons">
+        <button type="button" className="btn" disabled={restarting} onClick={() => void startPayment()}>{restarting ? "Zahlungsseite wird geöffnet …" : "Zahlung erneut starten"}</button>
+      </div>}
+      {restartError && <p role="alert">{restartError}</p>}
       {orderedAt && <p><small>Bestellung eingegangen am {berlinDateTime(orderedAt)}{paidAt ? ` · Zahlung bestätigt am ${berlinDateTime(paidAt)}` : ""}</small></p>}
     </>}
     <ContactButtons/>

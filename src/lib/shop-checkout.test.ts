@@ -3,6 +3,8 @@ import { describe, expect, test } from "bun:test";
 import { buildOrderLines, centsToAmount, checkoutRequestSchema, orderTotalCents, validityMonthsFor } from "./shop-checkout";
 import { shopProducts } from "./shop";
 import { MAX_QUANTITY } from "./cart";
+import { CHRISTMAS_BONUS_KIND, christmasBonusLines } from "./christmas-bonus";
+import { isValueVoucher } from "./value-voucher";
 
 const priced = shopProducts.find(p => p.price !== null)!;
 const unpriced = shopProducts.find(p => p.price === null)!;
@@ -85,5 +87,15 @@ describe("checkout request validation", () => {
     expect(validityMonthsFor("five")).toBe(12);
     expect(validityMonthsFor("ten")).toBe(24);
     expect(validityMonthsFor("voucher")).toBe(24);
+  });
+  test("the Christmas bonus voucher is valid 24 months, like the purchased vouchers", () => {
+    const voucher = shopProducts.find(p => p.kind === "voucher" && p.price !== null && p.price >= 60 && !isValueVoucher(p))!;
+    const lines = christmasBonusLines(
+      [{ productId: voucher.id, kind: "voucher", quantity: 3, unitPriceCents: voucher.price! * 100 }],
+      new Date("2026-12-10T12:00:00Z"),
+    );
+    expect(lines).toHaveLength(1);
+    expect(lines[0].kind).toBe(CHRISTMAS_BONUS_KIND);
+    expect(validityMonthsFor(lines[0].kind)).toBe(24);
   });
 });
