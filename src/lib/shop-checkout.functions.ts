@@ -3,6 +3,7 @@ import { getRequest } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { buildOrderLines, centsToAmount, checkoutRequestSchema, orderTotalCents, validityMonthsFor } from "./shop-checkout";
 import { checkoutDiscount, isTestCode, normalizeDiscountCode } from "./discount";
+import { christmasBonusLines } from "./christmas-bonus";
 
 const GENERIC_ERROR = "Die Bestellung konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder kontaktieren Sie uns telefonisch oder per E-Mail.";
 
@@ -37,6 +38,8 @@ export const createShopCheckout = createServerFn({ method: "POST" })
       discountCode = normalizeDiscountCode(data.discountCode);
     }
     const totalCents = subtotalCents - discountCents;
+    // Automatic Christmas bonus: recomputed server-side from catalog lines, stored with the order (0 €, total unchanged).
+    const bonusLines = christmasBonusLines(built.lines, new Date(), discountCode);
 
     // No new orders, stored customer data or payment sessions before legal release.
     const { CURRENT_ORDER_LEGAL_VERSION, orderLegalReleaseError } = await import('./legal-texts');
@@ -96,6 +99,7 @@ export const createShopCheckout = createServerFn({ method: "POST" })
         discount_cents: discountCents,
         submission_key: data.submissionKey,
         legal_version: CURRENT_ORDER_LEGAL_VERSION,
+        is_test: built.lines.some(line => line.kind === "test") || isTestCode(discountCode),
       })
       .select("id, access_token")
       .single();
@@ -113,7 +117,7 @@ export const createShopCheckout = createServerFn({ method: "POST" })
     }
 
     const { error: itemsError } = await supabaseAdmin.from("shop_order_items").insert(
-      built.lines.map(line => ({
+      [...built.lines, ...bonusLines].map(line => ({
         order_id: order.id,
         product_id: line.productId,
         product_name: line.name,
@@ -169,6 +173,73 @@ export const createShopCheckout = createServerFn({ method: "POST" })
     // bestätigt (Statusseite „Zahlung ausstehend"); Kunden- und Betreiber-E-Mail
     // gehen erst nach unabhängig verifizierter Zahlung raus.
     return { ok: true, orderId: order.id, token: order.access_token, hostedUrl: checkout.hostedUrl };
+  });
+
+export type RestartPaymentResult = { ok: true; hostedUrl: string } | { ok: false; paid?: true; error: string };
+
+/**
+ * Startet die Zahlung einer unbezahlten Bestellung erneut (höchstens 48 h alt).
+ * Prüft zuerst jeden offenen SumUp-Checkout; ein noch offener wird wiederverwendet,
+ * damit pro Bestellung nie zwei Zahlungsseiten gleichzeitig offen sind.
+ */
+export const restartShopPayment = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => z.object({ orderId: z.string().uuid(), token: z.string().uuid() }).parse(input))
+  .handler(async ({ data }): Promise<RestartPaymentResult> => {
+    const { canCreatePayment, isPaymentPreview, sumupCallbackUrl } = await import("./launch");
+    const hostname = new URL(getRequest().url).hostname;
+    if (!canCreatePayment(hostname)) return { ok: false, error: "Der Kauf ist auf dieser Adresse nicht freigegeben." };
+    const apiKey = process.env["SUMUP_API_KEY"];
+    if (!apiKey) return { ok: false, error: "Die Online-Zahlung ist derzeit nicht erreichbar. Bitte kontaktieren Sie uns." };
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { verifyStoredPayment } = await import("./shop-payment.server");
+    const { paymentRestartBlockReason } = await import("./payment-verification");
+    const { sumupCreateCheckout, sumupFindCheckoutByReference, sumupMerchantCode } = await import("./shop-checkout.server");
+
+    const { data: order } = await supabaseAdmin.from("shop_orders").select("id, status, access_token, created_at, total_cents, is_test, discount_cents, discount_code").eq("id", data.orderId).maybeSingle();
+    if (!order || order.access_token !== data.token) return { ok: false, error: "Bestellung nicht gefunden." };
+    if (order.is_test && !isPaymentPreview(hostname)) return { ok: false, error: "Testkäufe sind nur im Vorschau-Testzugang möglich." };
+    if (order.discount_cents > 0 && !isTestCode(order.discount_code)) return { ok: false, error: "Der Rabatt dieser Bestellung ist nicht mehr gültig. Bitte bestellen Sie zum aktuellen Preis erneut." };
+    const blocked = paymentRestartBlockReason(order, new Date());
+    if (blocked) return order.status === "paid" ? { ok: false, paid: true, error: blocked } : { ok: false, error: blocked };
+
+    // Double-payment guard: verify every not-final checkout at SumUp before anything new.
+    const { data: attempts } = await supabaseAdmin.from("shop_payment_attempts").select("id, sumup_checkout_id, hosted_checkout_url, status").eq("order_id", order.id).order("created_at", { ascending: true });
+    for (const a of attempts ?? []) {
+      if (a.status === "FAILED" || a.status === "EXPIRED") continue;
+      if (!a.sumup_checkout_id) return { ok: false, error: "Eine Zahlungsseite wird gerade vorbereitet. Bitte laden Sie die Seite in einer Minute neu." };
+      let status: string;
+      try { status = await verifyStoredPayment(supabaseAdmin, apiKey, a.sumup_checkout_id); }
+      catch { return { ok: false, error: "Der Zahlungsstatus konnte nicht geprüft werden. Bitte versuchen Sie es später erneut." }; }
+      if (status === "PAID") return { ok: false, paid: true, error: "Diese Bestellung ist bereits bezahlt." };
+      if (status === "PENDING" && a.hosted_checkout_url) return { ok: true, hostedUrl: a.hosted_checkout_url };
+      if (status === "PENDING") await supabaseAdmin.from("shop_payment_attempts").update({ status: "EXPIRED" }).eq("id", a.id).eq("status", "PENDING");
+    }
+
+    // Unique partial index allows only one PENDING attempt per order (parallel clicks lose here).
+    const { data: attempt, error: attemptError } = await supabaseAdmin.from("shop_payment_attempts").insert({ order_id: order.id, status: "PENDING" }).select("id").single();
+    if (attemptError || !attempt) return { ok: false, error: "Eine Zahlungsseite ist bereits geöffnet. Bitte laden Sie die Seite neu." };
+    const reference = `${order.id}-${(attempts?.length ?? 0) + 1}`;
+    const origin = new URL(getRequest().url).origin;
+    let checkout: { id: string; hostedUrl: string; status: string } | null = null;
+    try {
+      checkout = await sumupCreateCheckout(apiKey, {
+        amount: centsToAmount(order.total_cents), reference,
+        description: order.is_test ? "Royal Krabi – echter Testkauf" : "Royal Krabi Gutschein-/Abo-Bestellung",
+        merchantCode: await sumupMerchantCode(apiKey),
+        redirectUrl: `${origin}/bestellung-bestaetigt?bestellung=${order.id}&schluessel=${order.access_token}`,
+        webhookUrl: sumupCallbackUrl,
+      });
+    } catch (error) {
+      console.error("[shop-checkout] Neuer SumUp-Checkout fehlgeschlagen:", error instanceof Error ? error.message : "unbekannt");
+      try { checkout = await sumupFindCheckoutByReference(apiKey, reference); } catch { checkout = null; }
+    }
+    if (!checkout?.hostedUrl) {
+      await supabaseAdmin.from("shop_payment_attempts").update({ status: "FAILED" }).eq("id", attempt.id);
+      return { ok: false, error: "SumUp konnte keine Zahlungsseite bereitstellen. Es wurde nichts abgebucht. Bitte versuchen Sie es später erneut oder rufen Sie uns an." };
+    }
+    await supabaseAdmin.from("shop_payment_attempts").update({ sumup_checkout_id: checkout.id, hosted_checkout_url: checkout.hostedUrl, status: checkout.status }).eq("id", attempt.id);
+    await supabaseAdmin.from("shop_orders").update({ status: "awaiting_payment" }).eq("id", order.id).in("status", ["payment_failed", "payment_setup_failed"]);
+    return { ok: true, hostedUrl: checkout.hostedUrl };
   });
 
 export type ShopOrderStatus = "paid" | "pending" | "failed" | "not_found";

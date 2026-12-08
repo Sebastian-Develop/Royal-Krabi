@@ -4,3 +4,6 @@
 - Block digital fulfillment until a real stored same-site provision route is available; an operator checkbox alone cannot establish digital availability.
 - Bound the checkout RPC body at the server entry before framework parsing and inspect its flat input before item validation; derive budgets from existing checkout field and position limits so ordinary purchases stay unchanged.
 - Pin targeted security overrides for Seroval and shell-quote within their parents' existing ranges and unify Zod on tested v4; this removes vulnerable nested copies without broad TanStack/tooling upgrades.
+- Payment reminders: pure tested eligibility in payment-reminder.ts; sending re-verifies with SumUp, claims atomically and uses a Resend idempotency key so overlapping cron runs never double-send.
+- Payment restarts reuse any still-open SumUp checkout and use references "<orderId>-<n>" (SumUp needs unique references); the one-PENDING-attempt index blocks parallel checkouts. Manual reminders may resend; any sent reminder makes the cron skip the order.
+- Christmas bonus rules live only in christmas-bonus.ts; checkout recomputes them server-side from catalog lines and stores the bonus as a 0 € "bonus" order item, so emails, PDFs and admin show it without changing totals or payment flows.

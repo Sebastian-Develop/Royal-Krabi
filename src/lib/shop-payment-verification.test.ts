@@ -1,1 +1,82 @@
-aW1wb3J0IHsgZXhwZWN0LCB0ZXN0IH0gZnJvbSAiYnVuOnRlc3QiOwppbXBvcnQgeyB2ZXJpZnlTdG9yZWRQYXltZW50IH0gZnJvbSAiLi9zaG9wLXBheW1lbnQuc2VydmVyIjsKaW1wb3J0IHsgb3BlcmF0b3JOb3RpZmljYXRpb25FbWFpbCB9IGZyb20gIi4vY29udGFjdCI7CgovKiogSW4tbWVtb3J5IGRhdGFiYXNlIGFuZCBIVFRQIHN0dWJzIG9ubHk7IG5vIHJlYWwgb3JkZXJzLCBwcm92aWRlciByZXF1ZXN0cyBvciBlbWFpbHMuICovCmZ1bmN0aW9uIGZpeHR1cmUoKSB7CiAgY29uc3Qgb3JkZXI6IFJlY29yZDxzdHJpbmcsIHVua25vd24+ID0geyBpZDogIm9yZGVyLTEiLCBzdGF0dXM6ICJhd2FpdGluZ19wYXltZW50IiwgdG90YWxfY2VudHM6IDgwLCBjdXJyZW5jeTogIkVVUiIsIGZ1bGxfbmFtZTogIkFubmEgQmVpc3BpZWwiLCBlbWFpbDogImFubmFAZXhhbXBsZS5kZSIsIHBob25lOiAiMDY5NjA1MTE4ODQiLCBkZWxpdmVyeTogIm5vbmUiLCBzdHJlZXQ6ICIiLCBwb3N0YWxfY29kZTogIiIsIGNpdHk6ICIiLCByZWNpcGllbnQ6ICIiLCBnaWZ0X3RleHQ6ICIiLCBub3RlczogIiIsIGRpc2NvdW50X2NvZGU6ICJURVNUQ09ERTIwIiwgZGlzY291bnRfY2VudHM6IDIwLCBsZWdhbF92ZXJzaW9uOiAiMjAyNi0xMS0wMi1jb25maXJtZWQtcmV2aWV3IiwgY3JlYXRlZF9hdDogIjIwMjYtMTEtMDZUMTI6MDA6MDBaIiwgcGFpZF9hdDogbnVsbCwgcGFpZF9lbWFpbF9zZW50X2F0OiBudWxsLCBvcGVyYXRvcl9ub3RpZmllZF9hdDogbnVsbCwgY3VzdG9tZXJfZW1haWxfY2xhaW1lZF9hdDogbnVsbCwgb3BlcmF0b3JfZW1haWxfY2xhaW1lZF9hdDogbnVsbCB9OwogIGNvbnN0IGF0dGVtcHQ6IFJlY29yZDxzdHJpbmcsIHVua25vd24+ID0geyBpZDogImF0dGVtcHQiLCBvcmRlcl9pZDogIm9yZGVyLTEiLCBzdW11cF9jaGVja291dF9pZDogImNoZWNrb3V0LTEiLCBzdGF0dXM6ICJQRU5ESU5HIiB9OwogIGNvbnN0IHRhYmxlczogUmVjb3JkPHN0cmluZywgUmVjb3JkPHN0cmluZywgdW5rbm93bj5bXT4gPSB7IHNob3Bfb3JkZXJzOiBbb3JkZXJdLCBzaG9wX3BheW1lbnRfYXR0ZW1wdHM6IFthdHRlbXB0XSwgc2hvcF9vcmRlcl9pdGVtczogW3sgb3JkZXJfaWQ6ICJvcmRlci0xIiwgcHJvZHVjdF9uYW1lOiAiVGVzdGFydGlrZWwg4oCTIDEg4oKsIiwgcHJvZHVjdF9raW5kOiAidGVzdCIsIHF1YW50aXR5OiAxLCB1bml0X3ByaWNlX2NlbnRzOiAxMDAsIHN1YnRvdGFsX2NlbnRzOiAxMDAsIHZhbGlkaXR5X21vbnRoczogbnVsbCB9XSwgc2hvcF9lbWFpbF9ldmVudHM6IFtdIH07CiAgY29uc3QgYWRtaW4gPSB7IGZyb20odGFibGU6IHN0cmluZykgewogICAgbGV0IHBhdGNoOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPiB8IHVuZGVmaW5lZDsKICAgIGxldCBpbnNlcnRlZDogUmVjb3JkPHN0cmluZywgdW5rbm93bj4gfCB1bmRlZmluZWQ7CiAgICBjb25zdCBmaWx0ZXJzOiAoKHJvdzogUmVjb3JkPHN0cmluZywgdW5rbm93bj4pID0+IGJvb2xlYW4pW10gPSBbXTsKICAgIGNvbnN0IHJlc3VsdCA9ICgpID0+IHsgaWYgKGluc2VydGVkKSB0YWJsZXNbdGFibGVdPy5wdXNoKGluc2VydGVkKTsgY29uc3Qgcm93cyA9ICh0YWJsZXNbdGFibGVdID8/IFtdKS5maWx0ZXIocm93ID0+IGZpbHRlcnMuZXZlcnkoZiA9PiBmKHJvdykpKTsgaWYgKHBhdGNoKSByb3dzLmZvckVhY2gocm93ID0+IE9iamVjdC5hc3NpZ24ocm93LCBwYXRjaCkpOyByZXR1cm4geyBkYXRhOiByb3dzLCBlcnJvcjogbnVsbCB9OyB9OwogICAgY29uc3QgY2hhaW4gPSB7IHNlbGVjdCgpIHsgcmV0dXJuIGNoYWluOyB9LCB1cGRhdGUodmFsdWU6IFJlY29yZDxzdHJpbmcsIHVua25vd24+KSB7IHBhdGNoID0gdmFsdWU7IHJldHVybiBjaGFpbjsgfSwgaW5zZXJ0KHZhbHVlOiBSZWNvcmQ8c3RyaW5nLCB1bmtub3duPikgeyBpbnNlcnRlZCA9IHZhbHVlOyByZXR1cm4gY2hhaW47IH0sIGVxKGs6IHN0cmluZywgdjogdW5rbm93bikgeyBmaWx0ZXJzLnB1c2gocm93ID0+IHJvd1trXSA9PT0gdik7IHJldHVybiBjaGFpbjsgfSwgbmVxKGs6IHN0cmluZywgdjogdW5rbm93bikgeyBmaWx0ZXJzLnB1c2gocm93ID0+IHJvd1trXSAhPT0gdik7IHJldHVybiBjaGFpbjsgfSwgaXMoazogc3RyaW5nLCB2OiB1bmtub3duKSB7IGZpbHRlcnMucHVzaChyb3cgPT4gKHJvd1trXSA/PyBudWxsKSA9PT0gdik7IHJldHVybiBjaGFpbjsgfSwgbWF5YmVTaW5nbGUoKSB7IHJldHVybiBQcm9taXNlLnJlc29sdmUoeyAuLi5yZXN1bHQoKSwgZGF0YTogcmVzdWx0KCkuZGF0YVswXSA/PyBudWxsIH0pOyB9LCB0aGVuKHJlc29sdmU6ICh2YWx1ZTogUmV0dXJuVHlwZTx0eXBlb2YgcmVzdWx0PikgPT4gdW5rbm93bikgeyByZXR1cm4gUHJvbWlzZS5yZXNvbHZlKHJlc3VsdCgpKS50aGVuKHJlc29sdmUpOyB9IH07CiAgICByZXR1cm4gY2hhaW47CiAgfSB9IGFzIHVua25vd24gYXMgUGFyYW1ldGVyczx0eXBlb2YgdmVyaWZ5U3RvcmVkUGF5bWVudD5bMF07CiAgcmV0dXJuIHsgYWRtaW4sIG9yZGVyLCBhdHRlbXB0IH07Cn0KCnRlc3QoImluZGVwZW5kZW50IGNhbGxiYWNrIHByb2Nlc3NpbmcgcGF5cyBvbmNlIGFuZCBzZW5kcyBvbmUgZW1haWwgcGVyIHJlY2lwaWVudCBkZXNwaXRlIGNvbmN1cnJlbnQgY2FsbGJhY2tzIiwgYXN5bmMgKCkgPT4gewogIGNvbnN0IGYgPSBmaXh0dXJlKCk7CiAgY29uc3Qgb3JpZ2luYWxGZXRjaCA9IGdsb2JhbFRoaXMuZmV0Y2g7CiAgY29uc3Qgb3JpZ2luYWxLZXkgPSBwcm9jZXNzLmVudi5SRVNFTkRfQVBJX0tFWTsKICBsZXQgZW1haWxzID0gMDsKICBjb25zdCBwYXlsb2FkczogeyB0bzogc3RyaW5nW107IGh0bWw6IHN0cmluZzsgc3ViamVjdDogc3RyaW5nIH1bXSA9IFtdOwogIHByb2Nlc3MuZW52LlJFU0VORF9BUElfS0VZID0gIm1vY2sta2V5IjsKICBnbG9iYWxUaGlzLmZldGNoID0gKGFzeW5jIChpbnB1dDogc3RyaW5nIHwgVVJMIHwgUmVxdWVzdCwgaW5pdD86IFJlcXVlc3RJbml0KSA9PiB7CiAgICBjb25zdCB1cmwgPSBTdHJpbmcoaW5wdXQpOwogICAgaWYgKHVybC5zdGFydHNXaXRoKCJodHRwczovL2FwaS5zdW11cC5jb20vIikpIHJldHVybiBSZXNwb25zZS5qc29uKHsgaWQ6ICJjaGVja291dC0xIiwgY2hlY2tvdXRfcmVmZXJlbmNlOiAib3JkZXItMSIsIGFtb3VudDogMC44LCBjdXJyZW5jeTogIkVVUiIsIHN0YXR1czogIlBBSUQiIH0pOwogICAgaWYgKHVybCA9PT0gImh0dHBzOi8vYXBpLnJlc2VuZC5jb20vZW1haWxzIikgeyBlbWFpbHMrKzsgcGF5bG9hZHMucHVzaChKU09OLnBhcnNlKFN0cmluZyhpbml0Py5ib2R5KSkpOyByZXR1cm4gUmVzcG9uc2UuanNvbih7IGlkOiAibW9jay1lbWFpbCIgfSk7IH0KICAgIHJldHVybiBuZXcgUmVzcG9uc2UoIiIsIHsgc3RhdHVzOiA0MDQgfSk7CiAgfSkgYXMgdHlwZW9mIGZldGNoOwogIHRyeSB7CiAgICBhd2FpdCBQcm9taXNlLmFsbChbdmVyaWZ5U3RvcmVkUGF5bWVudChmLmFkbWluLCAibW9jayIsICJjaGVja291dC0xIiksIHZlcmlmeVN0b3JlZFBheW1lbnQoZi5hZG1pbiwgIm1vY2siLCAiY2hlY2tvdXQtMSIpXSk7CiAgICBhd2FpdCB2ZXJpZnlTdG9yZWRQYXltZW50KGYuYWRtaW4sICJtb2NrIiwgImNoZWNrb3V0LTEiKTsKICAgIGV4cGVjdChmLm9yZGVyLnN0YXR1cykudG9CZSgicGFpZCIpOwogICAgZXhwZWN0KGYuYXR0ZW1wdC5zdGF0dXMpLnRvQmUoIlBBSUQiKTsKICAgIGV4cGVjdChlbWFpbHMpLnRvQmUoMik7CiAgICBleHBlY3Qob3BlcmF0b3JOb3RpZmljYXRpb25FbWFpbCkudG9CZSgia29udGFrdEByb3lhbGtyYWJpLXRoYWltYXNzYWdlLmRlIik7CiAgICBleHBlY3QocGF5bG9hZHMuZmlsdGVyKHAgPT4gcC50b1swXSA9PT0gb3BlcmF0b3JOb3RpZmljYXRpb25FbWFpbCkubGVuZ3RoKS50b0JlKDEpOwogICAgZXhwZWN0KHBheWxvYWRzLmZpbmQocCA9PiBwLnRvWzBdID09PSBvcGVyYXRvck5vdGlmaWNhdGlvbkVtYWlsKT8uaHRtbCkudG9Db250YWluKCJodHRwczovL3JveWFsa3JhYmktdGhhaW1hc3NhZ2UuZGUvdmVyd2FsdHVuZy93aWRlcnJ1ZmU/b3JkZXI9b3JkZXItMSIpOwogICAgZXhwZWN0KHBheWxvYWRzLnNvbWUocCA9PiBwLnN1YmplY3QuaW5jbHVkZXMoInZlcnNlbmRldCIpIHx8IHAuc3ViamVjdC5pbmNsdWRlcygiYmVyZWl0Z2VzdGVsbHQiKSkpLnRvQmUoZmFsc2UpOwogICAgZXhwZWN0KGYub3JkZXIucGFpZF9lbWFpbF9zZW50X2F0KS50b0JlU3RyaW5nKCk7CiAgfSBmaW5hbGx5IHsgZ2xvYmFsVGhpcy5mZXRjaCA9IG9yaWdpbmFsRmV0Y2g7IGlmIChvcmlnaW5hbEtleSA9PT0gdW5kZWZpbmVkKSBkZWxldGUgcHJvY2Vzcy5lbnYuUkVTRU5EX0FQSV9LRVk7IGVsc2UgcHJvY2Vzcy5lbnYuUkVTRU5EX0FQSV9LRVkgPSBvcmlnaW5hbEtleTsgfQp9KTsKCnRlc3QoImZhaWxlZCwgY2FuY2VsbGVkL3BlbmRpbmcgYW5kIG1pc21hdGNoZWQgcGF5bWVudHMgbmV2ZXIgYmVjb21lIHBhaWQgb3Igc2VuZCBtYWlsIiwgYXN5bmMgKCkgPT4gewogIGNvbnN0IG9yaWdpbmFsRmV0Y2ggPSBnbG9iYWxUaGlzLmZldGNoOwogIHRyeSB7CiAgICBmb3IgKGNvbnN0IHN0YXR1cyBvZiBbIkZBSUxFRCIsICJQRU5ESU5HIiwgIkVYUElSRUQiLCAiTUlTTUFUQ0giXSkgewogICAgICBjb25zdCBmID0gZml4dHVyZSgpOwogICAgICBnbG9iYWxUaGlzLmZldGNoID0gKGFzeW5jICgpID0+IFJlc3BvbnNlLmpzb24oeyBpZDogImNoZWNrb3V0LTEiLCBjaGVja291dF9yZWZlcmVuY2U6ICJvcmRlci0xIiwgYW1vdW50OiBzdGF0dXMgPT09ICJNSVNNQVRDSCIgPyAxIDogMC44LCBjdXJyZW5jeTogIkVVUiIsIHN0YXR1czogc3RhdHVzID09PSAiTUlTTUFUQ0giID8gIlBBSUQiIDogc3RhdHVzIH0pKSBhcyB0eXBlb2YgZmV0Y2g7CiAgICAgIGlmIChzdGF0dXMgPT09ICJNSVNNQVRDSCIpIGF3YWl0IGV4cGVjdCh2ZXJpZnlTdG9yZWRQYXltZW50KGYuYWRtaW4sICJtb2NrIiwgImNoZWNrb3V0LTEiKSkucmVqZWN0cy50b1Rocm93KCJzdGltbWVuIG5pY2h0IMO8YmVyZWluIik7CiAgICAgIGVsc2UgYXdhaXQgdmVyaWZ5U3RvcmVkUGF5bWVudChmLmFkbWluLCAibW9jayIsICJjaGVja291dC0xIik7CiAgICAgIGV4cGVjdChmLm9yZGVyLnN0YXR1cykubm90LnRvQmUoInBhaWQiKTsKICAgICAgZXhwZWN0KGYub3JkZXIucGFpZF9hdCkudG9CZU51bGwoKTsKICAgICAgZXhwZWN0KGYub3JkZXIucGFpZF9lbWFpbF9zZW50X2F0KS50b0JlTnVsbCgpOwogICAgfQogIH0gZmluYWxseSB7IGdsb2JhbFRoaXMuZmV0Y2ggPSBvcmlnaW5hbEZldGNoOyB9Cn0pOw==
+import { expect, test } from "bun:test";
+import { verifyStoredPayment } from "./shop-payment.server";
+import { operatorNotificationEmail } from "./contact";
+
+/** In-memory database and HTTP stubs only; no real orders, provider requests or emails. */
+function fixture() {
+  const order: Record<string, unknown> = { id: "order-1", status: "awaiting_payment", total_cents: 80, currency: "EUR", full_name: "Anna Beispiel", email: "anna@example.de", phone: "06960511884", delivery: "none", street: "", postal_code: "", city: "", recipient: "", gift_text: "", notes: "", discount_code: "TESTCODE20", discount_cents: 20, legal_version: "2026-11-02-confirmed-review", created_at: "2026-11-06T12:00:00Z", paid_at: null, paid_email_sent_at: null, operator_notified_at: null, customer_email_claimed_at: null, operator_email_claimed_at: null };
+  const attempt: Record<string, unknown> = { id: "attempt", order_id: "order-1", sumup_checkout_id: "checkout-1", status: "PENDING" };
+  const tables: Record<string, Record<string, unknown>[]> = { shop_orders: [order], shop_payment_attempts: [attempt], shop_order_items: [{ order_id: "order-1", product_name: "Testartikel – 1 €", product_kind: "test", quantity: 1, unit_price_cents: 100, subtotal_cents: 100, validity_months: null }], shop_email_events: [] };
+  const admin = { from(table: string) {
+    let patch: Record<string, unknown> | undefined;
+    let inserted: Record<string, unknown> | undefined;
+    const filters: ((row: Record<string, unknown>) => boolean)[] = [];
+    const result = () => { if (inserted) tables[table]?.push(inserted); const rows = (tables[table] ?? []).filter(row => filters.every(f => f(row))); if (patch) rows.forEach(row => Object.assign(row, patch)); return { data: rows, error: null }; };
+    const chain = { select() { return chain; }, update(value: Record<string, unknown>) { patch = value; return chain; }, insert(value: Record<string, unknown>) { inserted = value; return chain; }, eq(k: string, v: unknown) { filters.push(row => row[k] === v); return chain; }, neq(k: string, v: unknown) { filters.push(row => row[k] !== v); return chain; }, is(k: string, v: unknown) { filters.push(row => (row[k] ?? null) === v); return chain; }, maybeSingle() { return Promise.resolve({ ...result(), data: result().data[0] ?? null }); }, then(resolve: (value: ReturnType<typeof result>) => unknown) { return Promise.resolve(result()).then(resolve); } };
+    return chain;
+  } } as unknown as Parameters<typeof verifyStoredPayment>[0];
+  return { admin, order, attempt, bonusItems: tables["shop_order_items"]! };
+}
+
+test("independent callback processing pays once and sends one email per recipient despite concurrent callbacks", async () => {
+  const f = fixture();
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.RESEND_API_KEY;
+  let emails = 0;
+  const payloads: { to: string[]; html: string; subject: string }[] = [];
+  process.env.RESEND_API_KEY = "mock-key";
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    if (url.startsWith("https://api.sumup.com/")) return Response.json({ id: "checkout-1", checkout_reference: "order-1", amount: 0.8, currency: "EUR", status: "PAID" });
+    if (url === "https://api.resend.com/emails") { emails++; payloads.push(JSON.parse(String(init?.body))); return Response.json({ id: "mock-email" }); }
+    return new Response("", { status: 404 });
+  }) as typeof fetch;
+  try {
+    await Promise.all([verifyStoredPayment(f.admin, "mock", "checkout-1"), verifyStoredPayment(f.admin, "mock", "checkout-1")]);
+    await verifyStoredPayment(f.admin, "mock", "checkout-1");
+    expect(f.order.status).toBe("paid");
+    expect(f.attempt.status).toBe("PAID");
+    expect(emails).toBe(2);
+    expect(operatorNotificationEmail).toBe("kontakt@royalkrabi-thaimassage.de");
+    expect(payloads.filter(p => p.to[0] === operatorNotificationEmail).length).toBe(1);
+    expect(payloads.find(p => p.to[0] === operatorNotificationEmail)?.html).toContain("https://royalkrabi-thaimassage.de/verwaltung/widerrufe?order=order-1");
+    expect(payloads.some(p => p.subject.includes("versendet") || p.subject.includes("bereitgestellt"))).toBe(false);
+    expect(f.order.paid_email_sent_at).toBeString();
+  } finally { globalThis.fetch = originalFetch; if (originalKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = originalKey; }
+});
+
+test("failed, cancelled/pending and mismatched payments never become paid or send mail", async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    for (const status of ["FAILED", "PENDING", "EXPIRED", "MISMATCH"]) {
+      const f = fixture();
+      globalThis.fetch = (async () => Response.json({ id: "checkout-1", checkout_reference: "order-1", amount: status === "MISMATCH" ? 1 : 0.8, currency: "EUR", status: status === "MISMATCH" ? "PAID" : status })) as typeof fetch;
+      if (status === "MISMATCH") await expect(verifyStoredPayment(f.admin, "mock", "checkout-1")).rejects.toThrow("stimmen nicht überein");
+      else await verifyStoredPayment(f.admin, "mock", "checkout-1");
+      expect(f.order.status).not.toBe("paid");
+      expect(f.order.paid_at).toBeNull();
+      expect(f.order.paid_email_sent_at).toBeNull();
+    }
+  } finally { globalThis.fetch = originalFetch; }
+});
+test("Weihnachts-Bonus: doppelter Rückruf stellt die Bonusposition genau einmal mit 0,00 € aus", async () => {
+  const f = fixture();
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.RESEND_API_KEY;
+  const payloads: { to: string[]; html: string }[] = [];
+  process.env.RESEND_API_KEY = "mock-key";
+  globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+    const url = String(input);
+    if (url.startsWith("https://api.sumup.com/")) return Response.json({ id: "checkout-1", checkout_reference: "order-1", amount: 0.8, currency: "EUR", status: "PAID" });
+    if (url === "https://api.resend.com/emails") { payloads.push(JSON.parse(String(init?.body))); return Response.json({ id: "mock-email" }); }
+    return new Response("", { status: 404 });
+  }) as typeof fetch;
+  try {
+    f.bonusItems.push({ order_id: "order-1", product_name: "Weihnachts-Bonusgutschein 15 €", product_kind: "bonus", quantity: 1, unit_price_cents: 0, subtotal_cents: 0, validity_months: 24 });
+    await Promise.all([verifyStoredPayment(f.admin, "mock", "checkout-1"), verifyStoredPayment(f.admin, "mock", "checkout-1")]);
+    const customer = payloads.filter(p => p.to[0] === "anna@example.de");
+    expect(customer.length).toBe(1);
+    expect(customer[0]!.html.split("Weihnachts-Bonusgutschein 15 €").length - 1).toBe(1);
+    expect(customer[0]!.html).toContain("0,00");
+  } finally { globalThis.fetch = originalFetch; if (originalKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = originalKey; }
+});

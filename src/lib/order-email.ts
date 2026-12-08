@@ -11,7 +11,7 @@ export interface EmailAttachment {
 }
 
 /** Versand über Resend – gleiches Muster wie das Bewerbungsformular, mit Anhängen und Textversion. */
-export type OrderMailOptions = { to: string; subject: string; html: string; text?: string; replyTo?: string; attachments?: EmailAttachment[]; idempotencyKey?: string };
+export type OrderMailOptions = { from?: string; to: string; subject: string; html: string; text?: string; replyTo?: string; attachments?: EmailAttachment[]; idempotencyKey?: string };
 export type MailOutcome = { accepted: boolean; providerId: string | null; status: "accepted" | "failed" | "uncertain"; error: string | null };
 export async function sendOrderEmailResult(opts: OrderMailOptions): Promise<MailOutcome> {
   const key = process.env["RESEND_API_KEY"];
@@ -21,7 +21,7 @@ export async function sendOrderEmailResult(opts: OrderMailOptions): Promise<Mail
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", ...(opts.idempotencyKey ? { "Idempotency-Key": opts.idempotencyKey } : {}) },
       body: JSON.stringify({
-        from: process.env["RESEND_SHOP_FROM"] || process.env["RESEND_FROM"] || "Royal Krabi Shop <shop@royalkrabi-thaimassage.de>",
+        from: opts.from || process.env["RESEND_SHOP_FROM"] || process.env["RESEND_FROM"] || "Royal Krabi Shop <shop@royalkrabi-thaimassage.de>",
         to: [opts.to], reply_to: opts.replyTo ?? contact.email, subject: opts.subject, html: opts.html,
         ...(opts.text ? { text: opts.text } : {}),
         ...(opts.attachments?.length ? { attachments: opts.attachments.map(a => ({ filename: a.filename, content: a.contentBase64 })) } : {}),
@@ -59,7 +59,7 @@ export type EmailOrder = {
   discountValid?: boolean | null;
 };
 
-export const kindLabel = (kind: string) => kind === "test" ? "Echter Testkauf" : kind === "voucher" ? "Gutschein" : kind === "five" ? "5er-Karte" : "10er-Karte";
+export const kindLabel = (kind: string) => kind === "test" ? "Echter Testkauf" : kind === "bonus" ? "Bonus" : kind === "voucher" ? "Gutschein" : kind === "five" ? "5er-Karte" : "10er-Karte";
 const deliveryLabel = (order: EmailOrder) => order.delivery === "none" ? "Keine physische Lieferung · keine Versandkosten" : order.delivery === "post"
   ? `Versand mit DHL (kostenfrei) an: ${esc(order.street)}, ${esc(order.postalCode)} ${esc(order.city)}`
   : "Abholung im Studio (wird persönlich mit Ihnen abgestimmt)";
@@ -101,6 +101,7 @@ export function paymentConfirmedEmail(order: EmailOrder, lines: EmailLine[]): { 
     emailBlocks.p(`${greeting} Ihre Bestellung und die zugehörige Zahlung sind bei uns bestätigt eingegangen. ${acceptance}`),
     meta,
     emailBlocks.p("Ihre Bestellung im Überblick:"),
+    ...(lines.some(line => line.kind === "bonus") ? [emailBlocks.p("Der Weihnachts-Bonusgutschein ist kostenlos, wird nicht bar ausgezahlt und wird bei Widerruf oder Erstattung der Bestellung ungültig.")] : []),
     ...(lines.some(line => line.kind === "test") ? [emailBlocks.p("Testpositionen sind echte Testkäufe ohne einlösbaren Gutschein, Massageguthaben oder Royalpass-Sitzungen.")] : []),
     linesTable(lines),
     totalsBlock(order, lines),

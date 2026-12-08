@@ -15,6 +15,8 @@ import { formatCents as eur, formatEuro } from "@/lib/money";
 import { contractAcceptanceNotice, massageVoucherPartialNotice, massageVoucherChangeNotice, priceIncreaseNotice } from "@/lib/purchase-rules";
 import { getPreviewTestMode } from "@/lib/preview-test-mode";
 import { PriceVatNotice } from "@/components/site";
+import { ChristmasCheckoutBonus, useChristmasBonus } from "./christmas-promotion";
+import { christmasBonusName } from "@/lib/christmas-bonus";
 
 
 
@@ -30,6 +32,8 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
   const createCheckout = useServerFn(createShopCheckout);
   const onlyTests = lines.length > 0 && lines.every(l => l.product.kind === "test");
   const previewTestMode = getPreviewTestMode();
+  const sentDiscountCode = previewTestMode && onlyTests ? discountCode : "";
+  const bonus = useChristmasBonus(lines, sentDiscountCode).state.tier;
   const [now, setNow] = useState(() => new Date());
   useEffect(() => { const timer = window.setInterval(() => setNow(new Date()), 1000); return () => window.clearInterval(timer); }, []);
 
@@ -84,6 +88,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
     {preview.message && <p className="form-error" role="alert">{preview.message}</p>}
     <div className="shop-order-summary" aria-label="Bestellübersicht"><strong>Bestellübersicht</strong>
       {lines.length ? <table className="order-table"><thead><tr><th>Produkt</th><th>Menge</th><th>Einzelpreis</th><th>Zwischensumme</th></tr></thead><tbody>{lines.map(l => <tr key={l.key}><td><div className="checkout-product"><ShopProductImage product={l.product} thumbnail/><div>{isValueVoucher(l.product) ? valueVoucherLabel : l.product.name}{isValueVoucher(l.product) && <span>Gutscheinwert: {formatEuro(l.unitPrice)}</span>}</div></div></td><td data-label="Menge">{l.quantity}</td><td data-label="Einzelpreis">{formatEuro(l.unitPrice)}</td><td data-label="Zwischensumme">{formatEuro(l.subtotal)}</td></tr>)}</tbody><tfoot>
+        {bonus && <tr><td colSpan={3}>🎁 {christmasBonusName(bonus.bonus)} – automatisch enthalten</td><td>{eur(0)}</td></tr>}
         <tr><td colSpan={3}>Zwischensumme</td><td>{eur(preview.subtotalCents)}</td></tr>
         {preview.discountCents > 0 && <tr><td colSpan={3}>Rabatt ({normalizeDiscountCode(discountCode)}, 20 %)</td><td>−{eur(preview.discountCents)}</td></tr>}
         <tr><td colSpan={3}>Gesamtsumme</td><td><strong>{eur(preview.totalCents)}</strong></td></tr>
@@ -93,6 +98,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
     <div className="shop-legal-links"><Link to="/agb">AGB</Link><Link to="/datenschutz">Datenschutzerklärung</Link><Link to="/widerruf">Widerrufsbelehrung & Widerrufsformular</Link></div>
     <p>AGB und Widerrufsbelehrung sind ungeprüfte Entwürfe. Die elektronische Widerrufsfunktion fehlt noch. Diese Auswahl ersetzt keine gesonderte Erklärung zu einem vorzeitigen Massagebeginn.</p>
     <label className="check"><input type="checkbox" name="acceptTerms" required/><span>Ich habe die <Link to="/agb">AGB</Link> gelesen und akzeptiere sie.</span></label><label className="check"><input type="checkbox" name="acknowledgePrivacy" required/><span>Ich habe die <Link to="/datenschutz">Datenschutzerklärung</Link> zur Kenntnis genommen.</span></label>
+    <ChristmasCheckoutBonus lines={lines} discountCode={sentDiscountCode}/>
     <p>Nach dem Absenden werden Sie zur sicheren Zahlungsseite unseres Zahlungsdienstleisters SumUp weitergeleitet.</p>
     <Button type="submit" variant="outline" className="btn btn-outline" disabled={submitting}>{submitting ? <><Loader2 size={18} className="animate-spin" aria-hidden="true"/> Wird übermittelt …</> : "Zahlungspflichtig bestellen"}</Button>
     {error && <p className="form-error" role="alert">{error}</p>}<p><a href={contact.phoneHref}>{contact.phone}</a> · <a href={mailHref}>{contact.email}</a></p>

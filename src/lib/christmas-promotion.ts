@@ -1,7 +1,8 @@
 export const christmasPromotion = {
-  title: "Christmas Gutschein-Special",
+  title: "Weihnachts-Gutschein-Special",
   badge: "Exklusive Dezember-Aktion",
-  banner: "🎁 Christmas Gutschein-Special: Bis zu 70 € Bonusgutschein · 07.–31.12.2026",
+  banner: "🎁 Weihnachts-Gutschein-Special: Bis zu 70 € Bonusgutschein · 07.–31.12.2026",
+  bannerShort: "🎁 Weihnachts-Gutschein-Special: bis zu 70 € Bonus",
   bannerCta: "Jetzt Gutscheine sichern",
   heroText: "Verschenke Entspannung zu Weihnachten. Wo thailändische Tradition auf königliche Ruhe trifft.",
   period: "07.12. – 31.12.2026",
@@ -19,6 +20,7 @@ export const christmasPromotion = {
     "Der Bonusgutschein wird zusätzlich ausgestellt.",
     "Pro Einkauf gilt nur eine Bonusstufe.",
     "Nicht mit anderen Rabattaktionen kombinierbar.",
+    "Der Bonus wird automatisch bei der Bestellung hinzugefügt.",
   ],
 } as const;
 

@@ -26,7 +26,7 @@ const MUTED = rgb(0x6b / 255, 0x55 / 255, 0x40 / 255);
 const berlinDateTime = (iso: string) =>
   new Date(iso).toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr";
 
-const kindLabel = (kind: string) => (kind === "test" ? "Echter Testkauf" : kind === "voucher" ? "Gutschein" : kind === "five" ? "5er-Karte" : "10er-Karte");
+const kindLabel = (kind: string) => (kind === "test" ? "Echter Testkauf" : kind === "bonus" ? "Bonus" : kind === "voucher" ? "Gutschein" : kind === "five" ? "5er-Karte" : "10er-Karte");
 
 /** Only historical versions retain their original document presentation. */
 function validityEnd(paidAt: string, months: number): string {
@@ -211,6 +211,7 @@ async function pdfOrderReceived(order: EmailOrder, lines: EmailLine[], meta: Ord
   heading(ctx, "Bestellte Positionen");
   positionsTable(ctx, lines);
   totals(ctx, order, lines);
+  if (lines.some(line => line.kind === "bonus")) paragraph(ctx, "Der Weihnachts-Bonusgutschein ist kostenlos, wird nicht bar ausgezahlt und wird bei Widerruf oder Erstattung der Bestellung ungültig.");
   if (lines.some(line => line.kind === "test")) paragraph(ctx, "Echter Testkauf: kein einlösbarer Gutschein, kein Massageguthaben und keine Royalpass-Sitzungen. Diese Unterlagen sind Zahlungs- und Bestellnachweise.");
   heading(ctx, "Produktbedingungen");
   if (meta.legalVersion === '2026-11-02-review' || meta.legalVersion === '2026-11-02-confirmed-review') {

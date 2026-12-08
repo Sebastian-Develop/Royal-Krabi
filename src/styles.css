@@ -566,3 +566,10 @@ body{font-variant-numeric:lining-nums tabular-nums}
 .site-chrome .christmas-top-banner{position:relative}
 body:has(.christmas-top-banner) .site-chrome .site-header{top:0}
 @media(prefers-reduced-motion:reduce){.site-chrome{transition:none}}
+a.christmas-tier{display:block;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+a.christmas-tier:hover,a.christmas-tier:focus-visible{border-color:var(--gold-soft);transform:translateY(-2px)}
+.christmas-cart-bonus{display:grid;gap:8px;margin:18px 0 0;padding:14px 16px;border:1px solid color-mix(in oklab,var(--gold) 55%,transparent);border-radius:7px;background:color-mix(in oklab,var(--gold) 9%,transparent)}
+.christmas-cart-bonus p{margin:0;min-width:0;overflow-wrap:anywhere}
+.christmas-cart-bonus-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-weight:600}
+.christmas-cart-bonus progress{width:100%;height:8px;appearance:none;border:0;border-radius:4px;overflow:hidden;background:color-mix(in oklab,var(--christmas-cream,#f3e6cc) 25%,transparent)}.christmas-cart-bonus progress::-webkit-progress-bar{background:transparent}.christmas-cart-bonus progress::-webkit-progress-value{background:var(--gold)}.christmas-cart-bonus progress::-moz-progress-bar{background:var(--gold)}
+.christmas-checkout-bonus{margin:14px 0;padding:12px 14px;border-left:3px solid var(--gold);background:color-mix(in oklab,var(--gold) 9%,transparent);overflow-wrap:anywhere}
