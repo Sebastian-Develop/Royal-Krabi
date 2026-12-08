@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Gift, Package, CreditCard, ChevronDown, ChevronUp } from "lucide-react";
+import { Gift, ChevronDown, ChevronUp } from "lucide-react";
 import { ContactButtons, PageHero, PriceVatNotice } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { isCartable, useCart } from "@/lib/cart";
-import { shopProducts, previewTestProduct, shippingNotice, shippingNoticeShort } from "@/lib/shop";
+import { shopProducts, previewTestProduct, shippingNoticeShort } from "@/lib/shop";
 import { subscriptionConditions } from "@/lib/content";
 import { ShopProductImage } from "./shop-product-image";
 import { MiniCart } from "./mini-cart";
@@ -12,7 +12,6 @@ import { cartItemKey } from '@/lib/cart';
 import { isValueVoucher, valueVoucherLabel, sumupGiftCardUrl, sumupGiftCardButtonLabel, sumupGiftCardHint } from '@/lib/value-voucher';
 import { formatEuro } from '@/lib/money';
 import oils from "@/assets/orchid-oils.jpg";
-import { contractAcceptanceNotice } from "@/lib/purchase-rules";
 import { getPreviewTestMode } from "@/lib/preview-test-mode";
 import { ChristmasPromotionSection } from "./christmas-promotion";
 type Kind = "voucher" | "five" | "ten";
@@ -25,8 +24,6 @@ export function ShopProductsPage({ kinds, title, intro, lead }: { kinds: Kind[];
   const toggleSection = (kind: Kind) => setOpenSections(state => ({ ...state, [kind]: !state[kind] }));
   return <><PageHero title={title} intro={intro}/>{kinds.includes("voucher") && <ChristmasPromotionSection/>}<main className="section container shop-page">
     <div className="shop-intro"><img src={oils} width={700} height={500} alt="Orchideen und Massageöle im Royal-Krabi-Ambiente"/><div><span className="eyebrow">FREUDE SCHENKEN · RUHE GENIESSEN</span><h2>Eine Auszeit, die bleibt</h2><p>{lead}</p><ContactButtons short/></div></div>
-    <section className="shop-flow" aria-label="Bestellablauf"><h2>Ihr Weg zur Auszeit</h2><ol>{["Massagegutscheine und Royalpässe in den Warenkorb legen", "Warenkorb prüfen und Menge anpassen", "Zur Kasse gehen", "Kontaktdaten und Lieferart angeben", "Gesamtsumme über SumUp bezahlen", "Unabhängige Prüfung des Zahlungseingangs", "Anschließende Annahme durch Royal Krabi", "Versand mit DHL oder Abholung"].map(step => <li key={step}>{step}</li>)}</ol><p><CreditCard size={18}/> Zahlung über SumUp</p><p>Dieser Ablauf gilt für unseren Website-Warenkorb. Wertgutschein · Wunschbetrag wird ausschließlich im externen SumUp-Shop gekauft. Dessen Vertrags- und Zustellungsinformationen sind noch abzugleichen; externe Käufe werden nicht importiert. {contractAcceptanceNotice} Es gelten unsere <Link to="/agb">AGB</Link>.</p></section>
-    <div className="shop-shipping"><Package size={24}/><div><p>{shippingNotice}</p><p>Werktage: Montag bis Freitag, ausgenommen gesetzliche Feiertage am Betriebsort. Alternativ: Abholung im Studio nach Vereinbarung.</p></div></div>
     <MiniCart cart={cart} addedId={added} onClose={() => setAdded("")}/>
     {kinds.includes("voucher") && getPreviewTestMode() && <section className="shop-product-section"><h2>Testkauf</h2><article className="shop-product max-w-sm"><ShopProductImage product={previewTestProduct}/><span className="signature-badge">Echter Testkauf</span><h3>{previewTestProduct.name}</h3><p>{previewTestProduct.description}</p><strong className="shop-price">{formatEuro(1)}</strong><p>Keine Versandkosten · keine physische Lieferung</p><Button variant="outline" onClick={() => addToCart(previewTestProduct.id)}><Gift size={17}/> In den Warenkorb</Button></article></section>}
     {sections.filter(([k]) => kinds.includes(k)).map(([kind, sectionTitle, eyebrow]) => {
