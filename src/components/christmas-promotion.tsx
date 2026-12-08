@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Snowflake, Sparkles } from "lucide-react";
 import { christmasPromotion, isChristmasPromotionActiveAt } from "@/lib/christmas-promotion";
 import christmasImage from "@/assets/royal-krabi-christmas.webp.asset.json";
+import santaMedallion from "@/assets/christmas-santa-medallion.webp.asset.json";
 
 export function useChristmasPromotionActive(): boolean {
   const [active, setActive] = useState(() => isChristmasPromotionActiveAt(new Date()));
@@ -16,17 +17,7 @@ export function useChristmasPromotionActive(): boolean {
 }
 
 export function ChristmasSanta({ className = "christmas-santa" }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 100 112" aria-hidden="true">
-    <path d="M19 42C23 16 42 3 72 8 61 15 57 25 59 38Z" fill="var(--christmas-bordeaux)"/>
-    <circle cx="75" cy="10" r="9" fill="var(--christmas-cream)"/>
-    <path d="M18 37Q49 28 75 40L72 51Q45 43 17 50Z" fill="var(--christmas-cream)"/>
-    <circle cx="47" cy="55" r="24" fill="var(--christmas-skin)"/>
-    <path d="M22 57Q22 91 48 105 76 91 75 57 65 70 61 66 55 75 48 68 40 76 35 66 29 70 22 57Z" fill="var(--christmas-cream)"/>
-    <circle cx="38" cy="52" r="2.3" fill="var(--christmas-night)"/><circle cx="58" cy="52" r="2.3" fill="var(--christmas-night)"/>
-    <circle cx="48" cy="61" r="5" fill="var(--christmas-skin-shadow)"/>
-    <path d="M34 64Q41 59 48 66 55 59 63 64 57 75 48 70 40 75 34 64Z" fill="var(--christmas-cream)"/>
-    <path d="M17 50Q13 47 15 43" fill="none" stroke="var(--gold)" strokeWidth="2" strokeLinecap="round"/>
-  </svg>;
+  return <img className={className} data-santa="" src={santaMedallion.url} width={400} height={400} loading="lazy" decoding="async" alt="" aria-hidden="true" draggable={false}/>;
 }
 
 const snowflakes = [
@@ -48,8 +39,8 @@ export function ChristmasTopBanner() {
   if (!active) return null;
   return <aside className="christmas-top-banner" aria-label={christmasPromotion.title}>
     <div className="christmas-top-banner-inner container">
-      <p><span>{christmasPromotion.banner}</span></p>
-      <Link to="/gutscheine" hash="christmas-special" className="christmas-banner-link">{christmasPromotion.bannerCta}<ArrowRight size={16} aria-hidden="true"/></Link>
+      <p><span className="christmas-banner-long">{christmasPromotion.banner}</span><span className="christmas-banner-short">{christmasPromotion.bannerShort}</span></p>
+      <Link to="/gutscheine" hash="weihnachtsaktion" className="christmas-banner-link" aria-label={christmasPromotion.bannerCta}><span className="christmas-banner-cta">{christmasPromotion.bannerCta}</span><ArrowRight size={16} aria-hidden="true"/></Link>
     </div>
   </aside>;
 }
@@ -57,7 +48,7 @@ export function ChristmasTopBanner() {
 export function ChristmasPromotionSection() {
   const active = useChristmasPromotionActive();
   if (!active) return null;
-  return <section className="christmas-promotion" id="christmas-special" aria-labelledby="christmas-title">
+  return <section className="christmas-promotion" id="weihnachtsaktion" aria-labelledby="christmas-title">
     <div className="christmas-promotion-main container">
       <div className="christmas-promotion-copy">
         <span className="christmas-badge"><Sparkles size={15} aria-hidden="true"/>{christmasPromotion.badge}</span>
