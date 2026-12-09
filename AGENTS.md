@@ -39,4 +39,4 @@
 - Push site changes to github.com/Sebastian-Develop/Royal-Krabi (branch main) after each meaningful change via https://connector-gateway.lovable.dev/github with headers `Authorization: Bearer $LOVABLE_API_KEY` and `X-Connection-Api-Key: $GITHUB_API_KEY`; use Git Data API with `base_tree` and only changed files, since full-tree posts (155 entries) fail with 422.
 
 - Reuse ChristmasCartBonus in the mini-cart scroll area so quantity changes share cart bonus rules and checkout actions stay reachable.
-- Keep the seasonal Christmas look in src/config/seasonal.ts (switch + Berlin dates), src/components/seasonal/ and the .theme-christmas class; promotion banner/countdown keep following christmas-promotion.ts so the look can be removed without touching sales logic.
+- Christmas theme: only src/styles/seasonal.css (body.theme-christmas) + src/components/seasonal/, gated by SEASONAL_ENABLED; no portals into route markup (hydration).

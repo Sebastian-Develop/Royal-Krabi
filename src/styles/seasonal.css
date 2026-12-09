@@ -1,0 +1,217 @@
+/* Weihnachts-Theme – greift nur, solange body.theme-christmas gesetzt ist (SeasonalTheme). */
+body.theme-christmas {
+  --xmas-wine: #6b0a12;
+  --xmas-wine-deep: #4a060c;
+  --xmas-wood: #2a1410;
+  --xmas-wood-2: #3a1d14;
+  --xmas-gold: #e2bd6c;
+  --xmas-gold-soft: #f3d78e;
+  --xmas-cream: #f5e9d0;
+  --xmas-line: rgba(226, 189, 108, 0.55);
+  --background: oklch(0.27 0.1 22);
+  --foreground: #f5e9d0;
+  --card: #3a1d14;
+  --card-foreground: #f5e9d0;
+  --panel: #4a060c;
+  --muted-foreground: #e6d6b4;
+  --gold: #e2bd6c;
+  --gold-soft: #f3d78e;
+  --border: rgba(226, 189, 108, 0.5);
+  --input: #2a1410;
+  color: var(--xmas-cream);
+}
+html:has(body.theme-christmas) { background: var(--xmas-wine-deep) !important; }
+body.theme-christmas::before {
+  background: linear-gradient(180deg, var(--xmas-wine) 0%, var(--xmas-wine-deep) 45%, var(--xmas-wood) 100%) !important;
+}
+
+/* Kein Abstand zwischen Header und erstem Abschnitt */
+body.theme-christmas .rk-seasonal-hero-wrap { padding-top: var(--rk-chrome-h, 182px) !important; background: transparent; }
+body.theme-christmas .rk-hero-bottom-strip { display: none; }
+body.theme-christmas .rk-hero-bottom-line { box-shadow: 0 0 14px rgba(240, 211, 140, 0.45); }
+body.theme-christmas .page-hero { padding-top: calc(var(--rk-chrome-h, 182px) + 48px); }
+body.theme-christmas .site-header,
+body.theme-christmas .site-header.header-clear,
+body.theme-christmas .site-header.header-solid {
+  background: linear-gradient(180deg, #6b0a12 0%, #57080f 100%) !important;
+  border-bottom: 1.5px solid #d4af64 !important;
+}
+body.theme-christmas .mobile-nav { background: var(--xmas-wine-deep); }
+
+/* Abschnitte im Wechsel Weinrot / Holzbraun */
+body.theme-christmas .page-hero {
+  background-image: radial-gradient(ellipse at 20% 0%, rgba(240, 190, 90, 0.16), transparent 60%), linear-gradient(135deg, #6b0a12 0%, #4a060c 70%, #2a1410 100%) !important;
+  border-bottom: 1px solid var(--xmas-gold);
+}
+body.theme-christmas .section:not(.container):nth-of-type(even),
+body.theme-christmas .benefits,
+body.theme-christmas .location-band {
+  background: linear-gradient(180deg, var(--xmas-wood) 0%, var(--xmas-wood-2) 100%) !important;
+}
+body.theme-christmas .section:not(.container):nth-of-type(odd),
+body.theme-christmas .split-feature,
+body.theme-christmas .booking-cta,
+body.theme-christmas .christmas-promotion {
+  background: linear-gradient(180deg, var(--xmas-wine) 0%, var(--xmas-wine-deep) 100%) !important;
+}
+/* Goldene Zierlinie mit Stern als Trenner */
+body.theme-christmas section + section,
+body.theme-christmas .section + .section { border-top: 1px solid var(--xmas-line); }
+body.theme-christmas section + section::before,
+body.theme-christmas .section + .section::before {
+  content: "✦";
+  position: absolute; left: 50%; top: 0; transform: translate(-50%, -52%);
+  padding: 0 14px; font-size: 14px; line-height: 1; color: var(--xmas-gold-soft);
+  background: var(--xmas-wine-deep); text-shadow: 0 0 8px rgba(243, 215, 142, 0.7);
+  pointer-events: none; z-index: 2;
+}
+
+/* Typografie */
+body.theme-christmas h1,
+body.theme-christmas h2,
+body.theme-christmas .site-footer h3 {
+  color: var(--xmas-gold-soft);
+  font-family: "Cormorant Garamond", var(--font-serif, serif);
+  font-style: italic;
+  text-shadow: 0 2px 18px rgba(240, 190, 90, 0.18);
+}
+body.theme-christmas h3 { color: var(--xmas-gold-soft); }
+body.theme-christmas p,
+body.theme-christmas li { color: var(--xmas-cream); }
+body.theme-christmas a:not(.btn):not(.rk-hero-cta):hover,
+body.theme-christmas .site-footer a:hover { color: var(--xmas-gold-soft); }
+body.theme-christmas .shop-price,
+body.theme-christmas .price-card strong,
+body.theme-christmas [class*="price"] strong { color: var(--xmas-gold-soft) !important; }
+
+/* Kleine Tannenzweig-Ecke an Abschnittsüberschriften (nie über Text) */
+body.theme-christmas .section > .container > h2,
+body.theme-christmas .shop-section-heading,
+body.theme-christmas .section-heading { position: relative; }
+body.theme-christmas .shop-section-heading::after,
+body.theme-christmas .section-heading::after {
+  content: ""; position: absolute; right: 0; top: -18px; width: 92px; height: 90px;
+  background: var(--rk-fir-url) center / contain no-repeat; transform: scaleX(-1);
+  pointer-events: none; opacity: 0.95; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+/* Karten */
+body.theme-christmas .shop-product,
+body.theme-christmas .price-card,
+body.theme-christmas .massage-photo-card,
+body.theme-christmas .image-card,
+body.theme-christmas .loyalty-card,
+body.theme-christmas .contact-cards > *,
+body.theme-christmas .faq-item,
+body.theme-christmas details {
+  background: linear-gradient(160deg, rgba(107, 10, 18, 0.55) 0%, rgba(42, 20, 16, 0.92) 100%) !important;
+  border: 1px solid var(--xmas-line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px rgba(243, 215, 142, 0.06), 0 10px 30px rgba(20, 3, 4, 0.45), 0 0 22px rgba(226, 189, 108, 0.12) !important;
+}
+body.theme-christmas .shop-product,
+body.theme-christmas .price-card { position: relative; overflow: visible; }
+
+/* Gutscheine: goldene Schleife */
+body.theme-christmas #shop-section-voucher .shop-product::before,
+body.theme-christmas #shop-section-ten .shop-product::before {
+  content: ""; position: absolute; top: -1px; bottom: -1px; right: 34px; width: 12px; pointer-events: none; z-index: 1;
+  background: linear-gradient(90deg, #b8872f, #f3d78e 50%, #b8872f); opacity: 0.85; border-radius: 1px;
+}
+body.theme-christmas #shop-section-voucher .shop-product::after {
+  content: ""; position: absolute; top: -14px; right: 18px; width: 44px; height: 30px; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(circle at 50% 55%, #f3d78e 0 5px, transparent 6px),
+    radial-gradient(ellipse 11px 9px at 26% 50%, #e2bd6c 0 98%, transparent 100%),
+    radial-gradient(ellipse 11px 9px at 74% 50%, #e2bd6c 0 98%, transparent 100%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+/* 10er-Royalpässe: rotes Badge */
+body.theme-christmas #shop-section-ten .shop-product::after {
+  content: "Bestes Angebot"; position: absolute; top: -13px; left: 18px; z-index: 3; pointer-events: none;
+  padding: 5px 12px; border-radius: 999px; border: 1px solid #f3d78e;
+  background: linear-gradient(135deg, #b3121f, #7a0a13); color: #fff6dc;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(179, 18, 31, 0.45);
+}
+
+/* Buttons */
+body.theme-christmas .btn-gold,
+body.theme-christmas .btn:not(.btn-outline),
+body.theme-christmas .site-header .header-book {
+  background: linear-gradient(135deg, #f3d78e 0%, #d4a64a 55%, #b8872f 100%) !important;
+  color: #2c0709 !important; border-color: #f3d78e !important;
+  box-shadow: 0 0 18px rgba(243, 215, 142, 0.35), 0 6px 16px rgba(20, 3, 4, 0.4);
+}
+body.theme-christmas .btn-outline {
+  border-color: var(--xmas-gold) !important; color: var(--xmas-gold-soft) !important; background: rgba(42, 20, 16, 0.55) !important;
+}
+body.theme-christmas .btn-outline:hover { box-shadow: 0 0 16px rgba(243, 215, 142, 0.35); }
+
+/* Formulare */
+body.theme-christmas input:not([type="checkbox"]):not([type="radio"]),
+body.theme-christmas select,
+body.theme-christmas textarea {
+  background: #2a1410 !important; color: var(--xmas-cream) !important; border: 1px solid var(--xmas-line) !important; border-radius: 8px;
+}
+body.theme-christmas input::placeholder,
+body.theme-christmas textarea::placeholder { color: rgba(245, 233, 208, 0.6); }
+body.theme-christmas input:focus-visible,
+body.theme-christmas select:focus-visible,
+body.theme-christmas textarea:focus-visible { outline: 2px solid var(--xmas-gold-soft); outline-offset: 1px; }
+body.theme-christmas input[type="checkbox"] { accent-color: #d4a64a; }
+
+/* Footer */
+body.theme-christmas .site-footer {
+  background: linear-gradient(180deg, #6b0a12 0%, #4a060c 100%) !important;
+  border-top: 2px solid #d4af64; overflow: hidden;
+}
+.rk-footer-decor { position: absolute; inset: 0 0 auto 0; pointer-events: none; }
+.rk-footer-lights { display: block; width: 100%; height: 56px; }
+.rk-page-lights { position: absolute; top: var(--rk-chrome-h, 182px); left: 0; width: 100%; height: 70px; pointer-events: none; z-index: 3; }
+.rk-footer-fir { position: absolute; top: -8px; right: -10px; width: 150px; height: auto; transform: scaleX(-1); }
+.rk-footer-greeting {
+  position: absolute; top: 18px; left: 50%; transform: translateX(-50%); margin: 0 !important;
+  display: flex !important; align-items: center; gap: 10px; white-space: nowrap;
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.25rem !important; color: #f3d78e;
+}
+.rk-footer-greeting img { width: 40px; height: auto; }
+body.theme-christmas .site-footer { padding-top: 120px; }
+.rk-theme-bulb { animation: rk-theme-twinkle 3.4s ease-in-out infinite; animation-delay: var(--tw-delay); }
+@keyframes rk-theme-twinkle { 50% { opacity: 0.55; } }
+
+/* Feste Schnee- und Bokeh-Ebene */
+.rk-theme-atmosphere { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+body.theme-christmas .christmas-atmosphere { display: none; }
+.rk-theme-bokeh {
+  position: absolute; border-radius: 50%; opacity: 0.12;
+  background: radial-gradient(circle, rgba(255, 226, 150, 0.9) 0%, rgba(240, 184, 86, 0.25) 55%, transparent 72%);
+  filter: blur(2px); animation: rk-theme-bokeh 14s ease-in-out infinite;
+}
+@keyframes rk-theme-bokeh { 50% { transform: translate(10px, -14px); opacity: 0.2; } }
+.rk-theme-flake {
+  position: absolute; top: -30px; left: var(--l); width: var(--s); height: var(--s); opacity: var(--o);
+  animation: rk-theme-fall var(--d) linear infinite; animation-delay: var(--dl);
+}
+.rk-theme-flake i { display: block; width: 100%; height: 100%; border-radius: 50%; background: #fff6dc; box-shadow: 0 0 6px rgba(255, 240, 200, 0.8); }
+.rk-theme-flake img { display: block; width: 100%; height: 100%; }
+@keyframes rk-theme-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0); }
+  50% { transform: translate3d(var(--sw), 52vh, 0) rotate(90deg); }
+  100% { transform: translate3d(0, 106vh, 0) rotate(180deg); }
+}
+
+@media (max-width: 760px) {
+  .rk-theme-flake:nth-child(odd) { display: none; }
+  .rk-theme-bokeh:nth-child(n + 4) { display: none; }
+  body.theme-christmas .shop-section-heading::after,
+  body.theme-christmas .section-heading::after { width: 58px; height: 56px; top: -10px; }
+  .rk-footer-fir { width: 96px; }
+  .rk-footer-greeting { font-size: 1rem !important; white-space: normal; text-align: center; width: calc(100% - 120px); top: 54px; justify-content: center; }
+  body.theme-christmas .site-footer { padding-top: 140px; }
+  body.theme-christmas .page-hero { padding-top: calc(var(--rk-chrome-h, 134px) + 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-theme-atmosphere { display: none; }
+  .rk-theme-bulb { animation: none; }
+}

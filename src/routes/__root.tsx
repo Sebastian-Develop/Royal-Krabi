@@ -22,7 +22,7 @@ import { getPublicLaunchMode } from "../lib/launch-mode";
 import { isLaunchPage, isOperatorPage, launch, previewPaymentWarning } from "../lib/launch";
 import { ChristmasAtmosphere, ChristmasTopBanner } from "../components/christmas-promotion";
 import { SiteChrome } from "../components/site-chrome";
-import { SeasonalSnow, useSeasonalActive } from "../components/seasonal/seasonal";
+import { SeasonalTheme } from "../components/seasonal/SeasonalTheme";
 
 function NotFoundComponent() {
   return (
@@ -156,18 +156,15 @@ function RootComponent() {
   const { queryClient, launchShell, previewTestMode } = Route.useRouteContext();
   const pathname = useRouterState({ select: state => state.location.pathname });
   const showChristmas = !launchShell && !isOperatorPage(pathname);
-  const seasonal = useSeasonalActive();
-  const christmasTheme = seasonal && !launchShell && pathname === "/";
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className={christmasTheme ? "theme-christmas" : undefined}>
-      {christmasTheme ? <SeasonalSnow/> : showChristmas && <ChristmasAtmosphere/>}
+      {showChristmas && <ChristmasAtmosphere/>}
       {launchShell ? <LaunchHeader/> : <SiteChrome>{showChristmas && <ChristmasTopBanner/>}<SiteHeader /></SiteChrome>}
       {previewTestMode && <aside className="border-b border-primary bg-background px-4 py-3 text-center text-sm font-semibold text-primary" role="note">{previewPaymentWarning}</aside>}
       <Outlet />
       {launchShell ? <LaunchFooter/> : <><SiteFooter /><GoldCursor /></>}
-      </div>
+      {showChristmas && <SeasonalTheme/>}
     </QueryClientProvider>
   );
 }
