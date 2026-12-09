@@ -7,6 +7,8 @@
 @import "@fontsource/montserrat/400.css";
 @import "@fontsource/montserrat/500.css";
 @import "@fontsource/montserrat/600.css";
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "./components/seasonal/seasonal.css";
 
 /* Gerade, waagerechte Binde- und Gedankenstriche in der Serifenschrift:
    nur diese Zeichen kommen aus Montserrat, der Rest bleibt Cormorant Garamond. */

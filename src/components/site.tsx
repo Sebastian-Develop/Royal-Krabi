@@ -13,6 +13,7 @@ function useAnsicht(): { ansicht?: "website" | "coming-soon" } {
   return ansicht === "website" || ansicht === "coming-soon" ? { ansicht } : {};
 }
 import { SocialLinks } from "./social-links";
+import { SeasonalHeaderSanta, useSeasonalActive } from "./seasonal/seasonal";
 import { contact, mailHref, mailHrefPlain, mapsRouteHint, mapsRouteUrl } from "@/lib/contact";
 import { vatNotice, vatNoticeCautious } from "@/lib/content";
 
@@ -58,6 +59,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const path = useRouterState({ select: (state) => state.location.pathname });
   const ansicht = useAnsicht();
+  const seasonalHome = useSeasonalActive() && path === "/";
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
     onScroll(); window.addEventListener("scroll", onScroll);
@@ -68,7 +70,7 @@ export function SiteHeader() {
     <div className="header-inner">
       <Link to="/" search={ansicht} className="logo-link" aria-label="Royal Krabi Startseite" onClick={toTop}><img src={logoMark} alt="Royal Krabi Serenity Thaimassage" width={1392} height={1197} /></Link>
       <nav className="desktop-nav" aria-label="Hauptnavigation">{nav.map(([label, to]) => <Link key={to} to={to} search={ansicht} activeOptions={{ exact: to === "/" }} className="nav-link">{label}</Link>)}</nav>
-      <div className="header-actions"><a href={contact.phoneHref} className="btn btn-gold header-book"><Phone size={17}/> JETZT ANRUFEN</a><button className="menu-button" aria-label={open ? "Menü schließen" : "Menü öffnen"} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button><HeaderCart/></div>
+      <div className="header-actions">{seasonalHome && <Link to="/gutscheine" search={ansicht} className="btn btn-gold seasonal-header-cta">Gutscheine entdecken</Link>}<a href={contact.phoneHref} className="btn btn-gold header-book"><Phone size={17}/> JETZT ANRUFEN</a><button className="menu-button" aria-label={open ? "Menü schließen" : "Menü öffnen"} onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button><HeaderCart/>{seasonalHome && <SeasonalHeaderSanta/>}</div>
     </div>
     {open && <nav className="mobile-nav" aria-label="Mobile Navigation">{nav.map(([label, to]) => <Link key={to} to={to} search={ansicht} className="nav-link">{label}</Link>)}<ContactButtons className="mobile-nav-buttons" short/></nav>}
   </header>;

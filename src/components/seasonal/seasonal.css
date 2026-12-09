@@ -1,0 +1,99 @@
+/* Saisonaler Weihnachtslook – wirkt nur unter .theme-christmas (siehe src/config/seasonal.ts). */
+.theme-christmas {
+  --xmas-wine: oklch(.34 .13 22);
+  --xmas-wine-deep: oklch(.22 .09 20);
+  --xmas-wood: oklch(.24 .05 45);
+  --xmas-fir: oklch(.38 .08 150);
+  --xmas-berry: oklch(.5 .19 25);
+  --xmas-cream: oklch(.95 .03 85);
+}
+
+/* Header: Weinrot mit feiner Goldlinie */
+.theme-christmas .site-header.header-clear,
+.theme-christmas .site-header.header-solid {
+  background-image: linear-gradient(180deg, var(--xmas-wine), var(--xmas-wine-deep)) !important;
+  background-color: var(--xmas-wine-deep) !important;
+  border-bottom: 1px solid var(--gold) !important;
+}
+.theme-christmas .desktop-nav .nav-link { color: var(--xmas-cream); }
+.theme-christmas .desktop-nav .nav-link:hover, .theme-christmas .desktop-nav .nav-link.active { color: var(--gold-soft); }
+.seasonal-header-cta { display: none !important; }
+.seasonal-header-santa { display: none; }
+@media (min-width: 1440px) { .theme-christmas .seasonal-header-cta { display: inline-flex !important; } }
+@media (min-width: 761px) {
+  .theme-christmas .seasonal-header-santa { display: block; width: 52px; height: 52px; flex: none; border-radius: 50%; filter: drop-shadow(0 3px 8px color-mix(in oklab, var(--xmas-wine-deep) 70%, transparent)); transition: transform .25s; }
+  .theme-christmas .seasonal-header-santa:hover { transform: scale(1.06); }
+  .theme-christmas .seasonal-header-santa img { width: 100%; height: 100%; display: block; }
+}
+
+/* Hero */
+.theme-christmas .home-hero { position: relative; overflow: hidden; background: var(--xmas-wine-deep) !important; }
+.theme-christmas .home-hero > .hero-copy { z-index: 3; background: transparent; }
+.theme-christmas .home-hero > .hero-copy::before { display: none; }
+.theme-christmas .hero-watermark { display: none !important; }
+.seasonal-hero-decor { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.seasonal-hero-decor * { pointer-events: none; }
+.seasonal-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--xmas-wine-deep) 96%, transparent) 0%, color-mix(in oklab, var(--xmas-wine) 82%, transparent) 38%, color-mix(in oklab, var(--xmas-wine) 30%, transparent) 62%, color-mix(in oklab, var(--xmas-wine-deep) 18%, transparent) 100%); }
+@media (min-width: 761px) {
+  .theme-christmas .home-hero { grid-template-columns: minmax(0, 1fr) !important; }
+  .theme-christmas .home-hero > .hero-image { position: absolute !important; inset: 0; z-index: 1; min-height: 0 !important; }
+  .theme-christmas .home-hero > .hero-copy { max-width: 760px; }
+}
+.seasonal-bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--gold-soft) 55%, transparent), transparent 70%); filter: blur(2px); opacity: .5; }
+.seasonal-lights { position: absolute; top: 0; left: 0; right: 0; height: 60px; }
+.seasonal-lights svg { position: absolute; inset: 0; width: 100%; height: 40px; }
+.seasonal-lights i { position: absolute; top: calc(4px + var(--b-y)); width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: var(--xmas-cream); box-shadow: 0 0 10px 3px color-mix(in oklab, var(--gold-soft) 75%, transparent); animation: seasonal-flicker 3.2s ease-in-out infinite; animation-delay: var(--b-delay); }
+@keyframes seasonal-flicker { 0%, 100% { opacity: 1; } 45% { opacity: .55; } 60% { opacity: .9; } }
+.seasonal-corner { position: absolute; width: clamp(110px, 14vw, 210px); aspect-ratio: 1; opacity: .9; }
+.seasonal-corner svg { width: 100%; height: 100%; display: block; }
+.seasonal-corner-tl { top: 0; left: 0; }
+.seasonal-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+.seasonal-corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.seasonal-corner-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+.seasonal-hero-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+.seasonal-headline { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(2.8rem, 6.2vw, 5.6rem); line-height: 1; margin: 6px 0 18px; background: linear-gradient(180deg, var(--gold-soft), var(--gold)); background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 10px color-mix(in oklab, var(--xmas-wine-deep) 70%, transparent)); }
+.theme-christmas .hero-copy h1 { font-size: clamp(1.15rem, 1.8vw, 1.6rem) !important; letter-spacing: .06em; color: var(--xmas-cream); }
+.theme-christmas .hero-copy > p { color: var(--xmas-cream); }
+.seasonal-countdown { font-size: .85rem !important; color: var(--gold-soft) !important; border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); border-radius: 999px; padding: 6px 16px; align-self: flex-start; background: color-mix(in oklab, var(--xmas-wine-deep) 60%, transparent); margin: 10px 0 0; }
+.theme-christmas .hero-buttons .btn-gold { border-radius: 999px; }
+@media (max-width: 760px) {
+  .seasonal-overlay { background: linear-gradient(180deg, var(--xmas-wine-deep), var(--xmas-wine) 55%, color-mix(in oklab, var(--xmas-wine) 40%, transparent)); }
+  .theme-christmas .home-hero > .hero-image { position: relative; z-index: 1; }
+  .seasonal-corner { width: 92px; opacity: .8; }
+  .seasonal-headline { font-size: clamp(2.5rem, 12vw, 3.4rem); }
+}
+
+/* Schneefall */
+.seasonal-snow { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.seasonal-snow span { position: absolute; top: -30px; left: var(--f-left); opacity: var(--f-op); color: var(--xmas-cream, oklch(.95 .03 85)); animation: seasonal-fall var(--f-dur) linear infinite; animation-delay: var(--f-delay); }
+.seasonal-snow span.is-gold { color: var(--gold-soft); }
+.seasonal-snow span.is-dot { width: var(--f-size); height: var(--f-size); border-radius: 50%; background: currentColor; filter: blur(.4px); }
+.seasonal-snow span.is-crystal { color: var(--gold); }
+@keyframes seasonal-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(var(--f-drift), 27vh, 0) rotate(60deg); }
+  50% { transform: translate3d(calc(var(--f-drift) * -0.6), 54vh, 0) rotate(120deg); }
+  75% { transform: translate3d(var(--f-drift), 81vh, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(240deg); }
+}
+@media (max-width: 760px) { .seasonal-snow span:nth-child(even) { display: none; } }
+@media (prefers-reduced-motion: reduce) { .seasonal-snow { display: none; } .seasonal-lights i { animation: none; } }
+
+/* Feinabstimmung gegen ältere Startseiten-Regeln */
+.theme-christmas .home-hero > .hero-copy { background: none !important; background-color: transparent !important; }
+.theme-christmas .hero-copy p.seasonal-headline { font-size: clamp(3rem, 6vw, 5.6rem) !important; line-height: 1.02 !important; max-width: 760px !important; }
+.theme-christmas .seasonal-hero-decor .seasonal-lights,
+.theme-christmas .seasonal-corner-tl,
+.theme-christmas .seasonal-corner-tr { top: 182px; }
+@media (max-width: 1100px) { .theme-christmas .seasonal-hero-decor .seasonal-lights, .theme-christmas .seasonal-corner-tl, .theme-christmas .seasonal-corner-tr { top: 150px; } }
+@media (max-width: 760px) {
+  .theme-christmas .seasonal-hero-decor .seasonal-lights, .theme-christmas .seasonal-corner-tl, .theme-christmas .seasonal-corner-tr { top: 134px; }
+  .theme-christmas .hero-copy p.seasonal-headline { font-size: clamp(2.6rem, 12vw, 3.4rem) !important; }
+}
+.theme-christmas .hero-copy p.seasonal-countdown { font-family: var(--font-sans) !important; font-size: .82rem !important; line-height: 1.4 !important; max-width: max-content !important; }
+@media (min-width: 1440px) { .theme-christmas .seasonal-header-cta { display: none !important; } }
+@media (min-width: 1680px) { .theme-christmas .seasonal-header-cta { display: inline-flex !important; } }
+.theme-christmas .hero-copy p.seasonal-headline { background: none !important; color: var(--gold-soft) !important; }
+.theme-christmas .seasonal-corner { width: clamp(90px, 10vw, 150px); opacity: .78; }
+@media (min-width: 1101px) { .theme-christmas .home-hero > .hero-copy { padding-left: max(140px, calc((100vw - 1380px) / 2)) !important; padding-bottom: 120px !important; } }
+@media (max-width: 760px) { .theme-christmas .home-hero > .hero-copy { padding-top: 76px !important; } .theme-christmas .seasonal-corner { width: 74px; } }
