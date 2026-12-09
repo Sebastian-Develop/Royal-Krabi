@@ -16,14 +16,14 @@ export function assertCheckoutInputShape(value: unknown): void {
   const items = data['items'];
   if (!Array.isArray(items) || items.length < 1 || items.length > MAX_CHECKOUT_ITEMS) throw new Error("Bitte prüfen Sie die Anzahl der Warenkorbpositionen.");
   const keys = Object.keys(data);
-  if (keys.length > Object.keys(CHECKOUT_STRING_LIMITS).length + 3) throw new Error("Ungültige Bestellfelder.");
+  if (keys.length > Object.keys(CHECKOUT_STRING_LIMITS).length + 4) throw new Error("Ungültige Bestellfelder.");
   for (const key of keys) {
     if (key === "items") continue;
     const item = data[key];
     const limit = CHECKOUT_STRING_LIMITS[key];
     if (limit !== undefined) {
       if (typeof item !== "string" || item.length > limit) throw new Error("Bestelltext überschreitet die zulässige Länge.");
-    } else if (!["acceptTerms", "acknowledgePrivacy"].includes(key) || typeof item !== "boolean") throw new Error("Ungültige Bestellfelder.");
+    } else if (!["acceptTerms", "acknowledgePrivacy", "marketingConsent"].includes(key) || typeof item !== "boolean") throw new Error("Ungültige Bestellfelder.");
   }
   for (const item of items) {
     if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error("Ungültige Warenkorbposition.");

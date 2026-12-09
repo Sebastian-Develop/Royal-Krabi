@@ -8,3 +8,4 @@
 - Payment reminders: pure tested eligibility in payment-reminder.ts; sending re-verifies with SumUp, claims atomically and uses a Resend idempotency key so overlapping cron runs never double-send.
 - Payment restarts reuse any still-open SumUp checkout and use references "<orderId>-<n>" (SumUp needs unique references); the one-PENDING-attempt index blocks parallel checkouts. Manual reminders may resend; any sent reminder makes the cron skip the order.
 - Christmas bonus rules live only in christmas-bonus.ts; checkout recomputes them server-side from catalog lines and stores the bonus as a 0 € "bonus" order item, so emails, PDFs and admin show it without changing totals or payment flows.
+- Marketing consent: checkout stores every yes/no with verbatim text in service-role-only marketing_consents; a yes counts only after double-opt-in (confirmed_at) and until unsubscribed_at — check canReceiveMarketing and append marketingUnsubscribeFooter to every advertising mail.

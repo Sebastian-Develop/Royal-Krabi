@@ -18,6 +18,7 @@ import { PriceVatNotice } from "@/components/site";
 import { ChristmasCheckoutBonus, useChristmasBonus } from "./christmas-promotion";
 import { christmasBonusName } from "@/lib/christmas-bonus";
 import { CartQuantity } from "./cart-quantity";
+import { marketingConsentText } from "@/lib/marketing-consent";
 
 
 
@@ -62,6 +63,7 @@ export function ShopOrderForm({ cart, onQuantityChange }: { cart: CartItem[]; on
       submissionKey,
       acceptTerms: form.get("acceptTerms") === "on",
       acknowledgePrivacy: form.get("acknowledgePrivacy") === "on",
+      marketingConsent: form.get("marketingConsent") === "on",
     });
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Bitte prüfen Sie Ihre Angaben."); return; }
     setSubmitting(true);
@@ -99,6 +101,7 @@ export function ShopOrderForm({ cart, onQuantityChange }: { cart: CartItem[]; on
     <div className="shop-legal-links"><Link to="/agb">AGB</Link><Link to="/datenschutz">Datenschutzerklärung</Link><Link to="/widerruf">Widerrufsbelehrung & Widerrufsformular</Link></div>
     <p>AGB und Widerrufsbelehrung sind ungeprüfte Entwürfe. Die elektronische Widerrufsfunktion fehlt noch. Diese Auswahl ersetzt keine gesonderte Erklärung zu einem vorzeitigen Massagebeginn.</p>
     <label className="check"><input type="checkbox" name="acceptTerms" required/><span>Ich habe die <Link to="/agb">AGB</Link> gelesen und akzeptiere sie.</span></label><label className="check"><input type="checkbox" name="acknowledgePrivacy" required/><span>Ich habe die <Link to="/datenschutz">Datenschutzerklärung</Link> zur Kenntnis genommen.</span></label>
+    <label className="check"><input type="checkbox" name="marketingConsent"/><span>{marketingConsentText} (optional, <Link to="/datenschutz">Datenschutzerklärung</Link>)</span></label>
     <ChristmasCheckoutBonus lines={lines} discountCode={sentDiscountCode}/>
     <p>Nach dem Absenden werden Sie zur sicheren Zahlungsseite unseres Zahlungsdienstleisters SumUp weitergeleitet.</p>
     <Button type="submit" variant="outline" className="btn btn-outline" disabled={submitting}>{submitting ? <><Loader2 size={18} className="animate-spin" aria-hidden="true"/> Wird übermittelt …</> : "Zahlungspflichtig bestellen"}</Button>

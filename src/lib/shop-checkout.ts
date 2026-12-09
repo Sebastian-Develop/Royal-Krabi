@@ -26,6 +26,8 @@ const validatedCheckoutSchema = orderSchemaBase.omit({ productId: true }).extend
   discountCode: z.string().trim().max(40).optional().default(""),
   /** Wiederholungsschlüssel des Formulars: dieselbe Übermittlung erzeugt keine zweite Bestellung. */
   submissionKey: z.string().uuid(),
+  /** Optionale Werbe-Einwilligung; blockiert den Kauf nie. */
+  marketingConsent: z.boolean().optional().default(false),
 }).superRefine(orderAddressRefinement).superRefine((data, ctx) => {
   const onlyTests = data.items.every(item => item.productId === "preview-test-1-eur");
   if ((data.delivery === "none") !== onlyTests) ctx.addIssue({ code: "custom", path: ["delivery"], message: "Testartikel werden nicht geliefert; für reguläre Produkte wählen Sie Versand oder Abholung." });

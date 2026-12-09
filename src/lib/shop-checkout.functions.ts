@@ -137,6 +137,12 @@ export const createShopCheckout = createServerFn({ method: "POST" })
       return { ok: false, error: GENERIC_ERROR };
     }
 
+    // Optional advertising consent (yes or no) with double opt-in; never blocks the purchase.
+    if (!built.lines.every(line => line.kind === "test") || data.marketingConsent) {
+      const { recordCheckoutConsent } = await import("./marketing-consent.server");
+      await recordCheckoutConsent(supabaseAdmin, { email: data.email, consent: data.marketingConsent, orderId: order.id });
+    }
+
     const origin = new URL(getRequest().url).origin;
     const redirectUrl = `${origin}/bestellung-bestaetigt?bestellung=${order.id}&schluessel=${order.access_token}`;
     const webhookUrl = sumupCallbackUrl;

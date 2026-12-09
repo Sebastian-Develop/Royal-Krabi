@@ -34,6 +34,8 @@ import { Route as TreuepassRouteImport } from './routes/treuepass'
 import { Route as UeberUnsRouteImport } from './routes/ueber-uns'
 import { Route as WarenkorbRouteImport } from './routes/warenkorb'
 import { Route as WiderrufRouteImport } from './routes/widerruf'
+import { Route as NewsletterAbmeldenRouteImport } from './routes/newsletter/abmelden'
+import { Route as NewsletterBestaetigenRouteImport } from './routes/newsletter/bestaetigen'
 import { Route as VerwaltungWiderrufeRouteImport } from './routes/verwaltung.widerrufe'
 import { Route as ApiPublicBewerbungRouteImport } from './routes/api/public/bewerbung'
 import { Route as ApiPublicPaymentRemindersRouteImport } from './routes/api/public/payment-reminders'
@@ -166,6 +168,16 @@ const WiderrufRoute = WiderrufRouteImport.update({
   path: '/widerruf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterAbmeldenRoute = NewsletterAbmeldenRouteImport.update({
+  id: '/newsletter/abmelden',
+  path: '/newsletter/abmelden',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsletterBestaetigenRoute = NewsletterBestaetigenRouteImport.update({
+  id: '/newsletter/bestaetigen',
+  path: '/newsletter/bestaetigen',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VerwaltungWiderrufeRoute = VerwaltungWiderrufeRouteImport.update({
   id: '/verwaltung/widerrufe',
   path: '/verwaltung/widerrufe',
@@ -224,6 +236,8 @@ export interface FileRoutesByFullPath {
   '/ueber-uns': typeof UeberUnsRoute
   '/warenkorb': typeof WarenkorbRoute
   '/widerruf': typeof WiderrufRoute
+  '/newsletter/abmelden': typeof NewsletterAbmeldenRoute
+  '/newsletter/bestaetigen': typeof NewsletterBestaetigenRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
   '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
@@ -257,6 +271,8 @@ export interface FileRoutesByTo {
   '/ueber-uns': typeof UeberUnsRoute
   '/warenkorb': typeof WarenkorbRoute
   '/widerruf': typeof WiderrufRoute
+  '/newsletter/abmelden': typeof NewsletterAbmeldenRoute
+  '/newsletter/bestaetigen': typeof NewsletterBestaetigenRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
   '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
@@ -291,6 +307,8 @@ export interface FileRoutesById {
   '/ueber-uns': typeof UeberUnsRoute
   '/warenkorb': typeof WarenkorbRoute
   '/widerruf': typeof WiderrufRoute
+  '/newsletter/abmelden': typeof NewsletterAbmeldenRoute
+  '/newsletter/bestaetigen': typeof NewsletterBestaetigenRoute
   '/verwaltung/widerrufe': typeof VerwaltungWiderrufeRoute
   '/api/public/bewerbung': typeof ApiPublicBewerbungRoute
   '/api/public/payment-reminders': typeof ApiPublicPaymentRemindersRoute
@@ -326,6 +344,8 @@ export interface FileRouteTypes {
     | '/ueber-uns'
     | '/warenkorb'
     | '/widerruf'
+    | '/newsletter/abmelden'
+    | '/newsletter/bestaetigen'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
     | '/api/public/payment-reminders'
@@ -359,6 +379,8 @@ export interface FileRouteTypes {
     | '/ueber-uns'
     | '/warenkorb'
     | '/widerruf'
+    | '/newsletter/abmelden'
+    | '/newsletter/bestaetigen'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
     | '/api/public/payment-reminders'
@@ -392,6 +414,8 @@ export interface FileRouteTypes {
     | '/ueber-uns'
     | '/warenkorb'
     | '/widerruf'
+    | '/newsletter/abmelden'
+    | '/newsletter/bestaetigen'
     | '/verwaltung/widerrufe'
     | '/api/public/bewerbung'
     | '/api/public/payment-reminders'
@@ -426,6 +450,8 @@ export interface RootRouteChildren {
   UeberUnsRoute: typeof UeberUnsRoute
   WarenkorbRoute: typeof WarenkorbRoute
   WiderrufRoute: typeof WiderrufRoute
+  NewsletterAbmeldenRoute: typeof NewsletterAbmeldenRoute
+  NewsletterBestaetigenRoute: typeof NewsletterBestaetigenRoute
   VerwaltungWiderrufeRoute: typeof VerwaltungWiderrufeRoute
   ApiPublicBewerbungRoute: typeof ApiPublicBewerbungRoute
   ApiPublicPaymentRemindersRoute: typeof ApiPublicPaymentRemindersRoute
@@ -611,6 +637,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WiderrufRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter/abmelden': {
+      id: '/newsletter/abmelden'
+      path: '/newsletter/abmelden'
+      fullPath: '/newsletter/abmelden'
+      preLoaderRoute: typeof NewsletterAbmeldenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/newsletter/bestaetigen': {
+      id: '/newsletter/bestaetigen'
+      path: '/newsletter/bestaetigen'
+      fullPath: '/newsletter/bestaetigen'
+      preLoaderRoute: typeof NewsletterBestaetigenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/verwaltung/widerrufe': {
       id: '/verwaltung/widerrufe'
       path: '/verwaltung/widerrufe'
@@ -682,6 +722,8 @@ const rootRouteChildren: RootRouteChildren = {
   UeberUnsRoute: UeberUnsRoute,
   WarenkorbRoute: WarenkorbRoute,
   WiderrufRoute: WiderrufRoute,
+  NewsletterAbmeldenRoute: NewsletterAbmeldenRoute,
+  NewsletterBestaetigenRoute: NewsletterBestaetigenRoute,
   VerwaltungWiderrufeRoute: VerwaltungWiderrufeRoute,
   ApiPublicBewerbungRoute: ApiPublicBewerbungRoute,
   ApiPublicPaymentRemindersRoute: ApiPublicPaymentRemindersRoute,

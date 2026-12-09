@@ -14,6 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
+      marketing_consents: {
+        Row: {
+          confirmation_sent_at: string | null
+          confirmed_at: string | null
+          consent: boolean
+          consent_text: string
+          created_at: string
+          email: string
+          id: string
+          order_id: string | null
+          source: string
+          token: string
+          unsubscribed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          confirmation_sent_at?: string | null
+          confirmed_at?: string | null
+          consent: boolean
+          consent_text: string
+          created_at?: string
+          email: string
+          id?: string
+          order_id?: string | null
+          source?: string
+          token?: string
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          confirmation_sent_at?: string | null
+          confirmed_at?: string | null
+          consent?: boolean
+          consent_text?: string
+          created_at?: string
+          email?: string
+          id?: string
+          order_id?: string | null
+          source?: string
+          token?: string
+          unsubscribed_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "marketing_consents_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "shop_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       shop_email_events: {
         Row: {
           created_at: string

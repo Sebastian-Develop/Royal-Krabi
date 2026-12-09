@@ -4,11 +4,11 @@ import { brandEmailHtml, emailBlocks } from "./application-email";
 
 /** Statuses that count as "Zahlung nicht abgeschlossen" or "Zahlung fehlgeschlagen". */
 export const REMINDER_STATUSES = ["awaiting_payment", "payment_failed", "payment_setup_failed"] as const;
-export const REMINDER_MIN_AGE_MS = 3 * 60 * 60 * 1000;
+export const REMINDER_MIN_AGE_MS = 24 * 60 * 60 * 1000;
 export const REMINDER_MAX_AGE_MS = 48 * 60 * 60 * 1000;
 /** A claim older than this is treated as abandoned (crashed run) and may be retried. */
 export const REMINDER_CLAIM_TTL_MS = 10 * 60 * 1000;
-export const paymentReminderSubject = "Dein Termin bei Royal Krabi wartet noch";
+export const paymentReminderSubject = "Deine Zahlung bei Royal Krabi ist noch offen";
 export const paymentReminderFrom = `${contact.name} <${contact.email}>`;
 export const PAYMENT_REMINDER_KIND = "payment_reminder";
 
@@ -39,14 +39,14 @@ export function paymentReminderEmail(input: { fullName: string; lines: ReminderL
   const head = ["Leistung", "Anzahl", "Preis"].map((h, i) => `<th align="${i ? "right" : "left"}" style="padding:6px 4px;border-bottom:1px solid #B98A2F;${emailBlocks.whiteText}">${h}</th>`).join("");
   const table = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;margin:0 0 10px;font-family:Arial,sans-serif;font-size:14px"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`
     + emailBlocks.p(`<b>Gesamt: ${eur(input.totalCents)}</b>`);
-  const button = /* payUrl is the order status page with "Zahlung erneut starten" */ `<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:8px auto 22px"><tr><td align="center" bgcolor="#F1C66B" style="border-radius:4px;background:#F1C66B"><a href="${esc(input.payUrl)}" target="_blank" style="display:inline-block;padding:13px 26px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#4A210F;-webkit-text-fill-color:#4A210F;text-decoration:none;border-radius:4px">Zahlung abschließen</a></td></tr></table>`;
+  const button = /* payUrl is the order status page with "Zahlung erneut starten" */ `<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:8px auto 22px"><tr><td align="center" bgcolor="#F1C66B" style="border-radius:4px;background:#F1C66B"><a href="${esc(input.payUrl)}" target="_blank" style="display:inline-block;padding:13px 26px;font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#4A210F;-webkit-text-fill-color:#4A210F;text-decoration:none;border-radius:4px">Zahlung jetzt abschließen</a></td></tr></table>`;
   const legal = `<p style="margin:10px 0 0;font-size:13px;text-align:center;${emailBlocks.whiteText}">${emailBlocks.protectText(`<a href="https://royalkrabi-thaimassage.de/impressum" style="${emailBlocks.whiteText}">Impressum</a> · <a href="https://royalkrabi-thaimassage.de/datenschutz" style="${emailBlocks.whiteText}">Datenschutz</a>`)}</p>`;
   const main = [
-    emailBlocks.h1("Deine Bestellung wartet noch"),
+    emailBlocks.h1("Deine Zahlung ist noch offen"),
     emailBlocks.p(`${greeting} wir haben gesehen, dass die Zahlung für deine Bestellung noch nicht abgeschlossen ist. Falls du sie noch abschließen möchtest, kannst du das ganz in Ruhe hier tun.`),
     table,
     button,
-    emailBlocks.p(`Probleme bei der Zahlung? Ruf uns an: ${esc(contact.phone)} oder antworte auf diese Mail.`),
+    emailBlocks.p(`Probleme bei der Zahlung? Ruf uns an: ${esc(contact.phone)} oder schreib uns: ${esc(contact.email)}`),
     emailBlocks.p("Öffnungszeiten: Dienstag bis Samstag 10:00–20:00 Uhr, Sonntag und Montag geschlossen."),
     emailBlocks.p(`Herzliche Grüße<br>${esc(contact.name)}`),
     legal,
@@ -55,8 +55,8 @@ export function paymentReminderEmail(input: { fullName: string; lines: ReminderL
     `${name ? `Hallo ${name},` : "Hallo,"}`, "",
     "die Zahlung für deine Bestellung ist noch nicht abgeschlossen. Falls du sie noch abschließen möchtest:", "",
     ...input.lines.map(l => `${l.quantity} × ${l.name} – ${eur(l.subtotalCents)}`), `Gesamt: ${eur(input.totalCents)}`, "",
-    `Zahlung abschließen: ${input.payUrl}`, "",
-    `Probleme bei der Zahlung? Ruf uns an: ${contact.phone} oder antworte auf diese Mail.`,
+    `Zahlung jetzt abschließen: ${input.payUrl}`, "",
+    `Probleme bei der Zahlung? Ruf uns an: ${contact.phone} oder schreib uns: ${contact.email}`,
     "Öffnungszeiten: Dienstag bis Samstag 10:00–20:00 Uhr, Sonntag und Montag geschlossen.", "",
     contact.name, "Impressum: https://royalkrabi-thaimassage.de/impressum", "Datenschutz: https://royalkrabi-thaimassage.de/datenschutz",
   ].join("\n");
