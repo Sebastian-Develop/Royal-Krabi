@@ -1,0 +1,440 @@
+@import "@fontsource/cormorant-garamond/600-italic.css";
+@import "@fontsource/cormorant-garamond/700-italic.css";
+
+/* Seasonal Christmas Header override — active ONLY while ChristmasHero is mounted on the home page */
+body:has(.rk-seasonal-hero) .site-header,
+body:has(.rk-seasonal-hero) .site-header.header-clear,
+body:has(.rk-seasonal-hero) .site-header.header-solid {
+  background-color: #6b0a12 !important;
+  background-image: linear-gradient(180deg, #6b0a12 0%, #57080f 100%) !important;
+  border-bottom: 1.5px solid #d4af64 !important;
+  box-shadow: 0 6px 24px rgba(32, 3, 6, 0.55) !important;
+}
+
+body:has(.rk-seasonal-hero) .site-header .nav-link {
+  color: #f3dfb6;
+}
+
+body:has(.rk-seasonal-hero) .site-header .nav-link:hover,
+body:has(.rk-seasonal-hero) .site-header .nav-link[data-status="active"] {
+  color: #ffe8b3;
+}
+
+body:has(.rk-seasonal-hero) .site-header .header-book {
+  background: linear-gradient(135deg, #f3d78e 0%, #d4a64a 55%, #b8872f 100%);
+  color: #2c0709;
+  border-color: #f3d78e;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(212, 166, 74, 0.28);
+}
+
+body:has(.rk-seasonal-hero) .site-header .header-cart {
+  color: #f3dfb6;
+}
+
+body:has(.rk-seasonal-hero) .site-header .menu-button {
+  background: rgba(90, 9, 16, 0.85);
+  border-color: rgba(212, 175, 100, 0.55);
+  color: #f3dfb6;
+}
+
+.rk-header-santa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex: none;
+  margin-left: 6px;
+  transition: transform 0.25s ease;
+}
+
+.rk-header-santa:hover {
+  transform: scale(1.06);
+}
+
+.rk-header-santa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(28, 3, 5, 0.55));
+}
+
+/* Seasonal Christmas Hero wrapper */
+.rk-seasonal-hero-wrap {
+  padding-top: 118px;
+  background: #4e070d;
+}
+
+body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
+  padding-top: calc(118px + var(--christmas-banner-height, 64px));
+}
+
+.rk-seasonal-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(620px, 85vh, 880px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 22% 45%, #750d16 0%, #52080e 48%, #350408 100%);
+  isolation: isolate;
+}
+
+/* Original reception photo on the right — NO orange filter, ONLY soft left burgundy fade */
+.rk-hero-photo-layer {
+  position: absolute;
+  inset: 0 0 0 38%;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 12%, rgba(0, 0, 0, 0.78) 26%, #000 42%, #000 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.28) 12%, rgba(0, 0, 0, 0.78) 26%, #000 42%, #000 100%);
+}
+
+.rk-hero-photo-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 42%;
+}
+
+.rk-hero-photo-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(48, 4, 8, 0.32) 0%,
+    transparent 16%,
+    transparent 88%,
+    rgba(48, 4, 8, 0.28) 100%
+  );
+}
+
+/* Soft golden bokeh orbs */
+.rk-hero-bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rk-bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 38%,
+    rgba(255, 232, 168, 0.85) 0%,
+    rgba(229, 178, 92, 0.42) 45%,
+    rgba(212, 148, 62, 0) 74%
+  );
+  filter: blur(2px);
+  animation: rk-bokeh-float var(--bokeh-dur, 12s) ease-in-out var(--bokeh-delay, 0s) infinite alternate;
+}
+
+@keyframes rk-bokeh-float {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(var(--bokeh-dx, 10px), var(--bokeh-dy, -16px), 0) scale(1.08); }
+}
+
+/* Sagging warm-white fairy light garland along the top edge */
+.rk-hero-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 112px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.rk-light-bulb {
+  animation: rk-bulb-twinkle var(--twinkle-dur, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+}
+
+@keyframes rk-bulb-twinkle {
+  0% { opacity: 0.76; }
+  50% { opacity: 1; }
+  100% { opacity: 0.84; }
+}
+
+/* Four lush photorealistic fir branch + holly + berry + gold bauble + ribbon corners */
+.rk-hero-corner {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  width: clamp(200px, 21vw, 390px);
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0 10px 22px rgba(24, 3, 5, 0.55));
+}
+
+.rk-hero-corner-tl {
+  top: -6px;
+  left: -6px;
+  transform: scaleY(-1);
+}
+
+.rk-hero-corner-tr {
+  top: -6px;
+  right: -6px;
+  transform: rotate(180deg);
+}
+
+.rk-hero-corner-bl {
+  bottom: -6px;
+  left: -6px;
+}
+
+.rk-hero-corner-br {
+  bottom: -6px;
+  right: -6px;
+  transform: scaleX(-1);
+}
+
+/* Snowfall layer (50–70 gold & cream particles + ornate gold snowflake crystals) */
+.rk-hero-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.rk-snow-flake {
+  position: absolute;
+  top: -48px;
+  left: var(--sf-left);
+  width: var(--sf-size);
+  height: var(--sf-size);
+  opacity: var(--sf-opacity, 0.8);
+  animation: rk-snow-fall var(--sf-dur) linear var(--sf-delay) infinite;
+  will-change: transform;
+}
+
+.rk-snow-crystal {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgba(246, 214, 138, 0.55));
+}
+
+.rk-snow-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sf-color) 0%, rgba(247, 224, 168, 0.25) 65%, transparent 100%);
+}
+
+@keyframes rk-snow-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sf-sway, 18px), 52vh, 0) rotate(var(--sf-rot-mid, 90deg));
+  }
+  100% {
+    transform: translate3d(calc(var(--sf-sway, 18px) * -0.5), 108vh, 0) rotate(var(--sf-rot-end, 180deg));
+  }
+}
+
+/* Left copy column — strictly left of the reception logo */
+.rk-hero-content {
+  position: relative;
+  z-index: 6;
+  width: min(1380px, calc(100% - 48px));
+  margin-inline: auto;
+  padding: 92px 0 84px clamp(16px, 4.5vw, 84px);
+}
+
+.rk-hero-copy {
+  max-width: min(560px, 46vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rk-hero-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(3.3rem, 5.4vw, 5.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #e6c373;
+  text-shadow:
+    0 4px 20px rgba(24, 3, 5, 0.78),
+    0 1px 0 rgba(255, 236, 182, 0.25);
+}
+
+.rk-hero-title span {
+  display: block;
+}
+
+.rk-hero-desc {
+  margin: 24px 0 0;
+  max-width: 470px;
+  font-family: var(--font-sans, "Montserrat", Arial, sans-serif);
+  font-size: clamp(1rem, 1.28vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: #f6ead4;
+  text-shadow: 0 2px 12px rgba(26, 3, 5, 0.65);
+}
+
+.rk-hero-cta {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 15px 38px;
+  border-radius: 999px;
+  border: 1px solid #f6dfa1;
+  background: linear-gradient(135deg, #f3d78e 0%, #d4a64a 52%, #b5832d 100%);
+  color: #2b0709;
+  font-family: var(--font-sans, "Montserrat", Arial, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 8px 28px rgba(226, 188, 107, 0.38),
+    inset 0 1px 0 rgba(255, 248, 224, 0.65);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.rk-hero-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 12px 34px rgba(226, 188, 107, 0.52),
+    inset 0 1px 0 rgba(255, 248, 224, 0.8);
+}
+
+/* Bottom gold line + deep wine-red closing strip */
+.rk-hero-bottom-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #b88b3a 0%, #f0d38c 50%, #b88b3a 100%);
+}
+
+.rk-hero-bottom-strip {
+  height: 30px;
+  width: 100%;
+  background: linear-gradient(180deg, #620911 0%, #48060c 100%);
+  border-bottom: 1px solid rgba(212, 175, 100, 0.35);
+}
+
+/* Tablet (<= 1100px) */
+@media (max-width: 1100px) {
+  .rk-seasonal-hero-wrap {
+    padding-top: 94px;
+  }
+  body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
+    padding-top: calc(94px + var(--christmas-banner-height, 64px));
+  }
+  .rk-header-santa {
+    width: 48px;
+    height: 48px;
+  }
+  .rk-hero-corner {
+    width: clamp(160px, 22vw, 260px);
+  }
+  .rk-hero-content {
+    padding: 84px 0 76px 24px;
+  }
+  .rk-hero-copy {
+    max-width: min(460px, 48vw);
+  }
+}
+
+/* Mobile & narrow tablet (<= 760px) */
+@media (max-width: 760px) {
+  .rk-seasonal-hero-wrap {
+    padding-top: 78px;
+  }
+  body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
+    padding-top: calc(78px + var(--christmas-banner-height, 56px));
+  }
+  .rk-header-santa {
+    width: 38px;
+    height: 38px;
+    margin-left: 2px;
+  }
+  .rk-seasonal-hero {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .rk-hero-photo-layer {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: min(46svh, 360px);
+    width: 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 28%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 28%, #000 100%);
+  }
+  .rk-hero-photo-layer img {
+    object-position: 50% 42%;
+  }
+  .rk-hero-photo-layer::before {
+    background: none;
+  }
+  .rk-hero-content {
+    order: 1;
+    width: 100%;
+    padding: 76px 24px 44px;
+  }
+  .rk-hero-copy {
+    max-width: 100%;
+  }
+  .rk-hero-title {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+  }
+  .rk-hero-desc {
+    margin-top: 16px;
+    font-size: 1rem;
+    max-width: 100%;
+  }
+  .rk-hero-cta {
+    margin-top: 24px;
+    min-height: 50px;
+    padding: 13px 28px;
+    font-size: 0.95rem;
+  }
+  .rk-hero-corner {
+    width: clamp(118px, 31vw, 165px);
+  }
+  .rk-hero-lights {
+    height: 76px;
+  }
+  /* Halve snowfall on mobile */
+  .rk-snow-flake:nth-child(even) {
+    display: none;
+  }
+  .rk-hero-bottom-strip {
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-hero-snow {
+    display: none;
+  }
+  .rk-bokeh-orb,
+  .rk-light-bulb {
+    animation: none;
+  }
+  .rk-hero-cta:hover,
+  .rk-header-santa:hover {
+    transform: none;
+  }
+}
