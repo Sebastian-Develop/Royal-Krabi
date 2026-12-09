@@ -17,6 +17,20 @@ test("Quantity change and removal", () => {
   c = removeItem(c, voucher.id);
   expect(c).toEqual([]);
 });
+test("A 65 euro voucher can be increased with its total recalculated", () => {
+  const item = shopProducts.find(p => p.kind === "voucher" && p.price === 65);
+  if (!item) throw new Error("Missing 65 euro voucher");
+  const cart = setQuantity(addItem([], item.id), item.id, 3);
+  expect(cartLines(cart)[0]?.quantity).toBe(3);
+  expect(cartTotal(cart)).toBe(195);
+});
+test("A 65 euro voucher can be decreased with its total recalculated", () => {
+  const item = shopProducts.find(p => p.kind === "voucher" && p.price === 65);
+  if (!item) throw new Error("Missing 65 euro voucher");
+  const cart = setQuantity(setQuantity(addItem([], item.id), item.id, 3), item.id, 2);
+  expect(cartLines(cart)[0]?.quantity).toBe(2);
+  expect(cartTotal(cart)).toBe(130);
+});
 test("Variable-amount vouchers and unknown items are not cartable", () => {
   if (variable) expect(addItem([], variable.id)).toEqual([]);
   expect(normalizeCart([{ productId: "x", quantity: 1 }])).toEqual([]);

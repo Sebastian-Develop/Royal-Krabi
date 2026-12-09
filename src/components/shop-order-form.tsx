@@ -17,10 +17,11 @@ import { getPreviewTestMode } from "@/lib/preview-test-mode";
 import { PriceVatNotice } from "@/components/site";
 import { ChristmasCheckoutBonus, useChristmasBonus } from "./christmas-promotion";
 import { christmasBonusName } from "@/lib/christmas-bonus";
+import { CartQuantity } from "./cart-quantity";
 
 
 
-export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
+export function ShopOrderForm({ cart, onQuantityChange }: { cart: CartItem[]; onQuantityChange: (key: string, quantity: number) => void }) {
   const [delivery, setDelivery] = useState("pickup");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -87,7 +88,7 @@ export function ShopOrderForm({ cart }: { cart: CartItem[] }) {
     <p>Der Website-Verkauf bleibt gesperrt.</p>
     {preview.message && <p className="form-error" role="alert">{preview.message}</p>}
     <div className="shop-order-summary" aria-label="Bestellübersicht"><strong>Bestellübersicht</strong>
-      {lines.length ? <table className="order-table"><thead><tr><th>Produkt</th><th>Menge</th><th>Einzelpreis</th><th>Zwischensumme</th></tr></thead><tbody>{lines.map(l => <tr key={l.key}><td><div className="checkout-product"><ShopProductImage product={l.product} thumbnail/><div>{isValueVoucher(l.product) ? valueVoucherLabel : l.product.name}{isValueVoucher(l.product) && <span>Gutscheinwert: {formatEuro(l.unitPrice)}</span>}</div></div></td><td data-label="Menge">{l.quantity}</td><td data-label="Einzelpreis">{formatEuro(l.unitPrice)}</td><td data-label="Zwischensumme">{formatEuro(l.subtotal)}</td></tr>)}</tbody><tfoot>
+      {lines.length ? <table className="order-table"><thead><tr><th>Produkt</th><th>Menge</th><th>Einzelpreis</th><th>Zwischensumme</th></tr></thead><tbody>{lines.map(l => <tr key={l.key}><td><div className="checkout-product"><ShopProductImage product={l.product} thumbnail/><div>{isValueVoucher(l.product) ? valueVoucherLabel : l.product.name}{isValueVoucher(l.product) && <span>Gutscheinwert: {formatEuro(l.unitPrice)}</span>}</div></div></td><td data-label="Menge"><CartQuantity name={l.product.name} quantity={l.quantity} disabled={submitting} onChange={quantity => onQuantityChange(l.key, quantity)}/></td><td data-label="Einzelpreis">{formatEuro(l.unitPrice)}</td><td data-label="Zwischensumme">{formatEuro(l.subtotal)}</td></tr>)}</tbody><tfoot>
         {bonus && <tr><td colSpan={3}>🎁 {christmasBonusName(bonus.bonus)} – automatisch enthalten</td><td>{eur(0)}</td></tr>}
         <tr><td colSpan={3}>Zwischensumme</td><td>{eur(preview.subtotalCents)}</td></tr>
         {preview.discountCents > 0 && <tr><td colSpan={3}>Rabatt ({normalizeDiscountCode(discountCode)}, 20 %)</td><td>−{eur(preview.discountCents)}</td></tr>}

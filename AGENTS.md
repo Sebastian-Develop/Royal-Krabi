@@ -35,4 +35,5 @@
 - Keep withdrawal launch exceptions limited to the public withdrawal page, the operator login shell and exact runtime-resolved withdrawal RPC URLs; require authenticated server-side admin-role checks and RLS for all administration reads/updates, allowing only handling status/notes so orders remain untouched.
 
 ## GitHub sync
+- Use CartQuantity for mini-cart, cart and checkout quantity edits through useCart.setQty; one session cart keeps totals and bonus calculations synchronized without separate checkout state.
 - Push site changes to github.com/Sebastian-Develop/Royal-Krabi (branch main) after each meaningful change via https://connector-gateway.lovable.dev/github with headers `Authorization: Bearer $LOVABLE_API_KEY` and `X-Connection-Api-Key: $GITHUB_API_KEY`; use Git Data API with `base_tree` and only changed files, since full-tree posts (155 entries) fail with 422.

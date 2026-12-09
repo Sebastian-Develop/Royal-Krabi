@@ -16,13 +16,13 @@ import { ChristmasPromotionSection } from "./christmas-promotion";
 type Kind = "voucher" | "five" | "ten";
 const sections = [ ["voucher", "Gutscheine", "FREUDE SCHENKEN"], ["five", "5er Royalpässe", "FÜNF MOMENTE DER RUHE"], ["ten", "10er Royalpässe", "ZEHN MOMENTE DER RUHE"] ] as const;
 export function ShopProductsPage({ kinds, title, intro }: { kinds: Kind[]; title: string; intro: string }) {
-  const { cart, add } = useCart();
+  const { cart, add, setQty } = useCart();
   const [added, setAdded] = useState("");
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   function addToCart(id: string, amountCents?: number) { add(id, amountCents); setAdded(cartItemKey({ productId: id, quantity: 1, amountCents })); }
   const toggleSection = (kind: Kind) => setOpenSections(state => ({ ...state, [kind]: !state[kind] }));
   return <><PageHero title={title} intro={intro}/>{kinds.includes("voucher") && <ChristmasPromotionSection/>}<main className="section container shop-page">
-    <MiniCart cart={cart} addedId={added} onClose={() => setAdded("")}/>
+    <MiniCart cart={cart} onQuantityChange={setQty} addedId={added} onClose={() => setAdded("")}/>
     {kinds.includes("voucher") && getPreviewTestMode() && <section className="shop-product-section"><h2>Testkauf</h2><article className="shop-product max-w-sm"><ShopProductImage product={previewTestProduct}/><span className="signature-badge">Echter Testkauf</span><h3>{previewTestProduct.name}</h3><p>{previewTestProduct.description}</p><strong className="shop-price">{formatEuro(1)}</strong><p>Keine Versandkosten · keine physische Lieferung</p><Button variant="outline" onClick={() => addToCart(previewTestProduct.id)}><Gift size={17}/> In den Warenkorb</Button></article></section>}
     {sections.filter(([k]) => kinds.includes(k)).map(([kind, sectionTitle, eyebrow]) => {
       const products = shopProducts.filter(p => p.kind === kind);
