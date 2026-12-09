@@ -63,18 +63,18 @@ body:has(.rk-seasonal-hero) .site-header .menu-button {
 
 /* Seasonal Christmas Hero wrapper */
 .rk-seasonal-hero-wrap {
-  padding-top: 118px;
+  padding-top: var(--rk-chrome-h, 118px);
   background: #4e070d;
 }
 
 body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
-  padding-top: calc(118px + var(--christmas-banner-height, 64px));
+  padding-top: var(--rk-chrome-h, calc(118px + var(--christmas-banner-height, 64px)));
 }
 
 .rk-seasonal-hero {
   position: relative;
   width: 100%;
-  min-height: clamp(620px, 85vh, 880px);
+  min-height: 0;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -147,7 +147,7 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
   top: 0;
   left: 0;
   width: 100%;
-  height: 112px;
+  height: 46px;
   z-index: 3;
   pointer-events: none;
 }
@@ -167,7 +167,7 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
   position: absolute;
   z-index: 4;
   pointer-events: none;
-  width: clamp(200px, 21vw, 390px);
+  width: clamp(140px, 14vw, 230px);
   height: auto;
   user-select: none;
   filter: drop-shadow(0 10px 22px rgba(24, 3, 5, 0.55));
@@ -250,7 +250,7 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
   z-index: 6;
   width: min(1380px, calc(100% - 48px));
   margin-inline: auto;
-  padding: 92px 0 84px clamp(16px, 4.5vw, 84px);
+  padding: 32px 0 56px clamp(80px, 9.5vw, 148px);
 }
 
 .rk-hero-copy {
@@ -335,33 +335,33 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
 /* Tablet (<= 1100px) */
 @media (max-width: 1100px) {
   .rk-seasonal-hero-wrap {
-    padding-top: 94px;
+    padding-top: var(--rk-chrome-h, 94px);
   }
   body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
-    padding-top: calc(94px + var(--christmas-banner-height, 64px));
+    padding-top: var(--rk-chrome-h, calc(94px + var(--christmas-banner-height, 64px)));
   }
   .rk-header-santa {
     width: 48px;
     height: 48px;
   }
   .rk-hero-corner {
-    width: clamp(160px, 22vw, 260px);
+    width: clamp(104px, 14vw, 156px);
   }
   .rk-hero-content {
-    padding: 84px 0 76px 24px;
+    padding: 28px 0 48px clamp(56px, 8vw, 96px);
   }
   .rk-hero-copy {
-    max-width: min(460px, 48vw);
+    max-width: min(430px, 46vw);
   }
 }
 
-/* Mobile & narrow tablet (<= 760px) */
-@media (max-width: 760px) {
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
   .rk-seasonal-hero-wrap {
-    padding-top: 78px;
+    padding-top: var(--rk-chrome-h, 78px);
   }
   body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
-    padding-top: calc(78px + var(--christmas-banner-height, 56px));
+    padding-top: var(--rk-chrome-h, calc(78px + var(--christmas-banner-height, 56px)));
   }
   .rk-header-santa {
     width: 38px;
@@ -391,7 +391,7 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
   .rk-hero-content {
     order: 1;
     width: 100%;
-    padding: 76px 24px 44px;
+    padding: 16px 24px 28px;
   }
   .rk-hero-copy {
     max-width: 100%;
@@ -411,10 +411,10 @@ body:has(.christmas-top-banner) .rk-seasonal-hero-wrap {
     font-size: 0.95rem;
   }
   .rk-hero-corner {
-    width: clamp(118px, 31vw, 165px);
+    width: clamp(68px, 17vw, 88px);
   }
   .rk-hero-lights {
-    height: 76px;
+    height: 30px;
   }
   /* Halve snowfall on mobile */
   .rk-snow-flake:nth-child(even) {

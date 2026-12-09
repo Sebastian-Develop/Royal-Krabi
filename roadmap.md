@@ -22,3 +22,4 @@
 - [x] 07.11.2026: Flyer-Pop-up automatisch beim Seitenaufruf (Startseite + Coming-soon), einmal pro Sitzung; Veröffentlichung vom Nutzer angefordert.
 - [x] 08.12.2026: Smart Header (Auto-Hide) für die ganze Website: Aktionsleiste und obere Leiste verschwinden sanft beim Runterscrollen und kommen beim Hochscrollen sofort zurück; nur Scrollverhalten ändern, Design/Texte unverändert; keine Veröffentlichung.
 - [x] 08.12.2026: Einleitungsblock ("FREUDE SCHENKEN · RUHE GENIESSEN / Eine Auszeit, die bleibt") auf der Gutscheinseite komplett entfernen; "Jetzt Gutschein sichern" und beide Weihnachtsmänner führen direkt zur Gutscheinseite.
+- [x] 09.12.2026: Oberen Leerraum im Weihnachts-Hero der Startseite entfernt (feste Mindesthöhe entfernt, Header-/Banner-Offset über `--rk-chrome-h`, Abstand Header→Überschrift 16 px mobil / 28–32 px ab 768/1024 px, Deko direkt unter dem Header ohne Überlappung); auf 375, 414, 768, 1024 und 1440 px geprüft und live veröffentlicht.
